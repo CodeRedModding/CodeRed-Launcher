@@ -16,6 +16,7 @@ namespace CodeRedLauncher.Controls
         const IconTheme m_lightIcon = IconTheme.Purple;
         private IconStore m_icons = new IconStore();
         private IconSizes m_iconSize = IconSizes.Medium;
+        private bool m_hidden = false;
 
         public bool IsDarkMode()
         {
@@ -103,6 +104,23 @@ namespace CodeRedLauncher.Controls
             set
             {
                 TextLbl.Text = value;
+                OnThemeUpdated();
+            }
+        }
+
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
+        public bool Hidden
+        {
+            get
+            {
+                return m_hidden;
+            }
+            set
+            {
+                m_hidden = value;
+                this.Visible = !value;
+                IconImg.Visible = !value;
+                TextLbl.Visible = !value;
                 OnThemeUpdated();
             }
         }

@@ -1,33 +1,42 @@
 ﻿using System;
-using System.Drawing;
-using System.Diagnostics;
-using System.Windows.Forms;
-using System.Threading.Tasks;
 using System.Collections.Generic;
-using System.Text.RegularExpressions;
 using System.ComponentModel;
+using System.Diagnostics;
+using System.Drawing;
+using System.Linq;
+using System.Text.RegularExpressions;
+using System.Windows.Forms;
 
 namespace CodeRedLauncher.Controls
 {
     public partial class CRNews : UserControl
     {
+        const IconTheme m_darkIcon = IconTheme.Red;
+        const IconTheme m_lightIcon = IconTheme.Purple;
+        private IconStore m_prevIcons = new IconStore();
+        private IconStore m_nextIcons = new IconStore();
+        private List<NewsStorage> m_articles = new List<NewsStorage>();
+        private Int32 m_maxIndexes = 16;
+        private Int32 m_index = -1;
+        private bool m_hidden = false;
+
         private class NewsStorage
         {
             public string NewsUrl { get; set; } = "";
             public string ThumbnailUrl { get; set; } = "";
             public Image ThumbnailImage { get; set; } = null;
-            public string Title { get; set; }
-            public string Timestamp { get; set; } = "Rocket League";
-            public string Category { get; set; } = "Game News";
-            public string Author { get; set; } = "Psyonix";
+            public string Title { get; set; } = "DataKrash";
+            public string Timestamp { get; set; } = "June 3rd, 2022";
+            public string Category { get; set; } = "World News";
+            public string Author { get; set; } = "World News Service";
             public bool Parsed { get; set; } = false;
 
-            public NewsStorage(string bodyContent, bool bUsingAlt)
+            public NewsStorage(string bodyContent)
             {
-                ParseJson(bodyContent, bUsingAlt);
+                ParseJson(bodyContent);
             }
 
-            public void ParseJson(string bodyContent, bool bUsingAlt)
+            public void ParseJson(string bodyContent)
             {
                 if (bodyContent.Contains("slug"))
                 {
@@ -57,65 +66,29 @@ namespace CodeRedLauncher.Controls
                         ThumbnailUrl = imageMatch.Groups[1].Value;
                     }
 
-                    if (bUsingAlt)
+                    Match dateMatch = Regex.Match(bodyContent, "(?<=\"date\":\")(.*?)(?=\")");
+                    Match authorMatch = Regex.Match(bodyContent, "(?<=\"author\":\")(.*?)(?=\")");
+                    Match categoryMatch = Regex.Match(bodyContent, "(?<=\"category\":\")(.*?)(?=\")");
+
+                    if (dateMatch.Success && dateMatch.Groups[1].Success)
                     {
-                        // Specific to the GitHub fallback url.
-                        Match dateMatch = Regex.Match(bodyContent, "(?<=\"date\":\")(.*?)(?=\")");
-                        Match authorMatch = Regex.Match(bodyContent, "(?<=\"author\":\")(.*?)(?=\")");
-                        Match categoryMatch = Regex.Match(bodyContent, "(?<=\"category\":\")(.*?)(?=\")");
-
-                        if (dateMatch.Success && dateMatch.Groups[1].Success)
-                        {
-                            Timestamp = dateMatch.Groups[1].Value;
-                        }
-
-                        if (authorMatch.Success && authorMatch.Groups[1].Success)
-                        {
-                            Author = authorMatch.Groups[1].Value;
-                        }
-
-                        if (categoryMatch.Success && categoryMatch.Groups[1].Success)
-                        {
-                            Category = categoryMatch.Groups[1].Value;
-                        }
-
-                        Parsed = true;
+                        Timestamp = dateMatch.Groups[1].Value;
                     }
+
+                    if (authorMatch.Success && authorMatch.Groups[1].Success)
+                    {
+                        Author = authorMatch.Groups[1].Value;
+                    }
+
+                    if (categoryMatch.Success && categoryMatch.Groups[1].Success)
+                    {
+                        Category = categoryMatch.Groups[1].Value;
+                    }
+
+                    Parsed = true;
                 }
             }
-
-            public void ParseBody(string bodyContent)
-            {
-                // This is deprecated, hasn't worked since Epic took over their website and started adding captchas and changing their entire html.
-
-                //if (bodyContent.Contains("author"))
-                //{
-                //    Match timestampMatch = Regex.Match(bodyContent.Replace("\\", ""), "(?<=\"className\":\"is-5 is-uppercase\",\"children\":\")(.*?)(?=\"})");
-                //    Match authorMatch = Regex.Match(bodyContent, "(?<=\"author\" content=\")(.*?)(?=\")");
-
-                //    if (timestampMatch.Success && timestampMatch.Groups[1].Success)
-                //    {
-                //        Timestamp = timestampMatch.Groups[1].Value;
-                //    }
-
-                //    if (authorMatch.Success && authorMatch.Groups[1].Success)
-                //    {
-                //        Author = authorMatch.Groups[1].Value;
-                //    }
-                //}
-            }
         }
-
-        private static bool m_usingAlt = false;
-        private static readonly string m_altUrl = "https://raw.githubusercontent.com/CodeRedModding/CodeRed-Retrievers/main/Public/News.cr"; // Psyonix started blocking requests to their site so I have to use my own now.
-        private static readonly string m_altThumbnail = "https://raw.githubusercontent.com/CodeRedModding/CodeRed-Retrievers/refs/heads/main/Assets/News/default.jpg";
-        const IconTheme m_darkIcon = IconTheme.Red;
-        const IconTheme m_lightIcon = IconTheme.Purple;
-        private IconStore m_prevIcons = new IconStore();
-        private IconStore m_nextIcons = new IconStore();
-        private List<NewsStorage> m_articles = new List<NewsStorage>();
-        private Int32 m_maxIndexes = 16;
-        private Int32 m_index = -1;
 
         public bool IsDarkMode()
         {
@@ -231,7 +204,7 @@ namespace CodeRedLauncher.Controls
             set
             {
                 DateIconLbl.DisplayText = value;
-                DateIconLbl.Visible = (!string.IsNullOrEmpty(value) && (value != "null"));
+                DateIconLbl.Hidden = (Hidden || string.IsNullOrEmpty(value) || string.Equals(value, "null", StringComparison.OrdinalIgnoreCase));
                 OnThemeUpdated();
             }
         }
@@ -247,7 +220,7 @@ namespace CodeRedLauncher.Controls
             set
             {
                 CategoryIconLbl.DisplayText = value;
-                CategoryIconLbl.Visible = (!string.IsNullOrEmpty(value) && (value != "null"));
+                CategoryIconLbl.Hidden = (Hidden || string.IsNullOrEmpty(value) || string.Equals(value, "null", StringComparison.OrdinalIgnoreCase));
                 OnThemeUpdated();
             }
         }
@@ -262,8 +235,30 @@ namespace CodeRedLauncher.Controls
             set
             {
                 AuthorIconLbl.DisplayText = value;
-                AuthorIconLbl.Visible = (!string.IsNullOrEmpty(value) && (value != "null"));
+                AuthorIconLbl.Hidden = (Hidden || string.IsNullOrEmpty(value) || string.Equals(value, "null", StringComparison.OrdinalIgnoreCase));
                 OnThemeUpdated();
+            }
+        }
+
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
+        public bool Hidden
+        {
+            get
+            {
+                return m_hidden;
+            }
+            set
+            {
+                m_hidden = value;
+                this.Visible = !value;
+                PreviousImg.Visible = !value;
+                NextImg.Visible = !value;
+                DateIconLbl.Hidden = m_hidden;
+                CategoryIconLbl.Hidden = m_hidden;
+                AuthorIconLbl.Hidden = m_hidden;
+                ThumbnailImg.Visible = !value;
+                TitleLbl.Visible = !value;
+                NewsAuthor = NewsAuthor;
             }
         }
 
@@ -372,83 +367,18 @@ namespace CodeRedLauncher.Controls
             }
         }
 
-        private async Task<NewsStorage> ParseLink(NewsStorage newsStorage)
+        public async void ParseArticles(bool bForceDownload)
         {
-            if (!string.IsNullOrEmpty(newsStorage.NewsUrl) && !m_usingAlt)
+            if ((m_articles.Count == 0) || bForceDownload)
             {
-                string pageBody = await Downloaders.DownloadPage(newsStorage.NewsUrl);
-
-                if (!string.IsNullOrEmpty(pageBody))
-                {
-                    newsStorage.ParseBody(pageBody);
-
-                    if (string.IsNullOrEmpty(newsStorage.ThumbnailUrl))
-                    {
-                        Match thumbnailMatch = Regex.Match(pageBody, "property=\"og:image\" content=\"(.*)\" /><meta property=\"og:image:url");
-
-                        if (thumbnailMatch.Success && thumbnailMatch.Groups[1].Success)
-                        {
-                            newsStorage.ThumbnailUrl = thumbnailMatch.Groups[1].Value;
-                            Int32 jpg = newsStorage.ThumbnailUrl.IndexOf(".jpg");
-                            Int32 png = newsStorage.ThumbnailUrl.IndexOf(".png");
-                            Int32 webp = newsStorage.ThumbnailUrl.IndexOf(".webp");
-
-                            if (jpg > 0)
-                            {
-                                newsStorage.ThumbnailUrl = (newsStorage.ThumbnailUrl.Substring(0, jpg) + ".jpg");
-                            }
-                            else if (png > 0)
-                            {
-                                newsStorage.ThumbnailUrl = (newsStorage.ThumbnailUrl.Substring(0, png) + ".png");
-                            }
-                            else if (webp > 0)
-                            {
-                                newsStorage.ThumbnailUrl = (newsStorage.ThumbnailUrl.Substring(0, webp) + ".webp");
-                            }
-                        }
-
-                        Match thumbnailMatchAlt = Regex.Match(pageBody, "<p dir=\"ltr\"><img src=\"(.*)\" data-id=\"");
-
-                        if (thumbnailMatchAlt.Success && thumbnailMatchAlt.Groups[1].Success)
-                        {
-                            newsStorage.ThumbnailUrl = thumbnailMatchAlt.Groups[1].Value;
-                        }
-                        else
-                        {
-                            thumbnailMatchAlt = Regex.Match(pageBody, "\"image\": \"(.*)\"");
-
-                            if (thumbnailMatchAlt.Success && thumbnailMatchAlt.Groups[1].Success)
-                            {
-                                newsStorage.ThumbnailUrl = thumbnailMatchAlt.Groups[1].Value;
-                            }
-                        }
-                    }
-
-                    newsStorage.Parsed = true;
-                }
-                else
-                {
-                    Logger.Write("(ParseLink) Failed to download news body for url \"" + newsStorage.NewsUrl + "\"!", LogLevel.Warning);
-                }
-            }
-
-            return newsStorage;
-        }
-
-        public async void ParseArticles(string url, bool bRecursive = false)
-        {
-            if (!string.IsNullOrEmpty(url))
-            {
-                bool fallback = false;
-                string pageBody = await Downloaders.DownloadPage(url);
+                string pageBody = await Downloaders.DownloadPage(RemoteStorage.GetNewsUrl());
 
                 if (!string.IsNullOrEmpty(pageBody))
                 {
                     m_articles.Clear();
                     ResetArticles();
 
-                    MatchCollection articleLinks = Regex.Matches(pageBody.Replace("\\", ""), (bRecursive ? "(?s)(?=\"title).*?(?=})" : "(?=\"title\")(.*?)(?=})"));
-
+                    MatchCollection articleLinks = Regex.Matches(pageBody.Replace("\\", ""), "(?s)(?=\"title).*?(?=})");
                     Int32 articles = 0;
 
                     for (Int32 i = 0; i < articleLinks.Count; i++)
@@ -458,7 +388,7 @@ namespace CodeRedLauncher.Controls
                         if (link.Success && link.Groups[0].Success && link.Groups[0].ToString().Contains("slug"))
                         {
                             articles++;
-                            m_articles.Add(new NewsStorage(link.Groups[0].ToString(), m_usingAlt));
+                            m_articles.Add(new NewsStorage(link.Groups[0].ToString()));
                         }
 
                         if (articles == m_maxIndexes)
@@ -469,31 +399,14 @@ namespace CodeRedLauncher.Controls
 
                     if (articles > 0)
                     {
-                        Logger.Write("(ParseArticles) Found \"" + articles.ToString() + "\" article pages!");
+                        Logger.Write("(ParseArticles) Found \"" + articles.ToString() + "\" articles!");
                         LoadAllIndexes(); // Parse and download everything in the background.
                         LoadPreviousArticle();
                         return;
                     }
-                    else
-                    {
-                        fallback = true;
-                    }
-                }
-                else
-                {
-                    fallback = true;
                 }
 
-                if (fallback && !bRecursive)
-                {
-                    Logger.Write("(ParseArticles) Couldn't find official news links, resorting to fallback url!");
-                    m_usingAlt = true;
-                    ParseArticles(m_altUrl, true);
-                }
-                else if (bRecursive)
-                {
-                    Logger.Write("(ParseArticles) Fallback url failed, no news links found!");
-                }
+                Logger.Write("(ParseArticles) No articles found!");
             }
         }
 
@@ -503,23 +416,14 @@ namespace CodeRedLauncher.Controls
             {
                 NewsStorage newsStorage = m_articles[i];
 
-                if (!newsStorage.Parsed)
+                if ((newsStorage.ThumbnailImage == null) && (!string.IsNullOrEmpty(newsStorage.ThumbnailUrl)))
                 {
-                    m_articles[i] = await ParseLink(m_articles[i]);
-                    newsStorage = m_articles[i];
-                }
+                    newsStorage.ThumbnailImage = await Downloaders.DownloadImage(newsStorage.ThumbnailUrl);
 
-                if (newsStorage.ThumbnailImage == null)
-                {
-                    if (!string.IsNullOrEmpty(newsStorage.ThumbnailUrl))
+                    if (newsStorage.ThumbnailImage == null)
                     {
+                        newsStorage.ThumbnailUrl = RemoteStorage.GetNewsThumbnailUrl();
                         newsStorage.ThumbnailImage = await Downloaders.DownloadImage(newsStorage.ThumbnailUrl);
-
-                        if (newsStorage.ThumbnailImage == null)
-                        {
-                            newsStorage.ThumbnailUrl = m_altThumbnail;
-                            newsStorage.ThumbnailImage = await Downloaders.DownloadImage(newsStorage.ThumbnailUrl);
-                        }
                     }
                 }
 
@@ -536,12 +440,6 @@ namespace CodeRedLauncher.Controls
                     ResetArticles();
                     NewsStorage newsStorage = m_articles[m_index];
 
-                    if (!newsStorage.Parsed)
-                    {
-                        m_articles[m_index] = await ParseLink(m_articles[m_index]);
-                        newsStorage = m_articles[m_index];
-                    }
-
                     NewsDate = newsStorage.Timestamp;
                     NewsCategory = newsStorage.Category;
                     NewsAuthor = newsStorage.Author;
@@ -555,7 +453,7 @@ namespace CodeRedLauncher.Controls
 
                             if (newsStorage.ThumbnailImage == null)
                             {
-                                newsStorage.ThumbnailUrl = m_altThumbnail;
+                                newsStorage.ThumbnailUrl = RemoteStorage.GetNewsThumbnailUrl();
                                 newsStorage.ThumbnailImage = await Downloaders.DownloadImage(newsStorage.ThumbnailUrl);
                             }
 

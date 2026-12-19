@@ -2,6 +2,7 @@
 using System.Drawing;
 using System.Windows.Forms;
 using System.ComponentModel;
+using System.Collections.Generic;
 
 namespace CodeRedLauncher.Controls
 {
@@ -24,6 +25,8 @@ namespace CodeRedLauncher.Controls
         private string m_launcherTextRaw = "Loading...";
         private string m_launcherText = "Loading...";
         const Int32 m_titleSpacing = 13;
+        const Int32 m_maxLines = 16;
+        private bool m_hidden = true;
 
         public bool IsDarkMode()
         {
@@ -173,6 +176,24 @@ namespace CodeRedLauncher.Controls
             }
         }
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
+        public bool Hidden
+        {
+            get
+            {
+                return m_hidden;
+            }
+            set
+            {
+                m_hidden = value;
+                this.Visible = !value;
+                TitleImg.Visible = !value;
+                TitleLbl.Visible = !value;
+                DescriptionLbl.Visible = !value;
+                OnThemeUpdated();
+            }
+        }
+
         public CRChangelog()
         {
             InitializeComponent();
@@ -231,8 +252,30 @@ namespace CodeRedLauncher.Controls
 
         private string FormatText(string str)
         {
-            str = ("- " + str.Replace("\\n", "\n- "));
-            str = str.Replace("`", "\"");
+            Int32 totalLines = 0;
+            string[] lines = str.Split("\\n");
+            str = "";
+
+            foreach (string line in lines)
+            {
+                if (line.Length > 1)
+                {
+                    totalLines++;
+                    str += ("- " + line + "\n");
+                }
+
+                if (totalLines >= m_maxLines)
+                {
+                    break;
+                }
+            }
+
+            if (!string.IsNullOrEmpty(str))
+            {
+                str = str.Replace("`", "\"");
+                str = str.Remove(str.Length - 1); // Remove trailing new line.
+            }
+
             return str;
         }
 

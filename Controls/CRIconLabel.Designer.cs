@@ -50,9 +50,9 @@
             TextLbl.BackColor = System.Drawing.Color.Transparent;
             TextLbl.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
             TextLbl.ForeColor = System.Drawing.Color.FromArgb(242, 243, 245);
-            TextLbl.Location = new System.Drawing.Point(37, 0);
+            TextLbl.Location = new System.Drawing.Point(40, 0);
             TextLbl.Name = "TextLbl";
-            TextLbl.Size = new System.Drawing.Size(188, 36);
+            TextLbl.Size = new System.Drawing.Size(185, 36);
             TextLbl.TabIndex = 8;
             TextLbl.Text = "Label";
             TextLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;

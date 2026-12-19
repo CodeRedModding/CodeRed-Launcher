@@ -13,6 +13,7 @@ namespace CodeRedLauncher.Controls
         private IconStore m_icons = new IconStore();
         private bool m_enabled = true;
 
+        private bool m_hidden = false;
         public bool IsDarkMode()
         {
             return m_icons.IsDarkMode();
@@ -103,6 +104,23 @@ namespace CodeRedLauncher.Controls
             }
         }
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
+        public bool Hidden
+        {
+            get
+            {
+                return m_hidden;
+            }
+            set
+            {
+                m_hidden = value;
+                this.Visible = !value;
+                ButtonImg.Visible = !value;
+                TextLbl.Visible = !value;
+                OnThemeUpdated();
+            }
+        }
+
         public CRButton()
         {
             InitializeComponent();
@@ -126,7 +144,7 @@ namespace CodeRedLauncher.Controls
 
         private void OnThemeUpdated()
         {
-            this.BackColor = (IsDarkMode() ? GPalette.CodeRed : GPalette.CodePurple);
+            this.BackColor = (IsDarkMode() ? GPalette.CodeRed : GPalette.CodeMagenta);
             ButtonImg.BackgroundImage = m_icons.GetIcon();
             ButtonImg.Visible = (ButtonImg.BackgroundImage != null);
             TextLbl.ForeColor = GPalette.White;
@@ -137,13 +155,13 @@ namespace CodeRedLauncher.Controls
         {
             if (ButtonEnabled)
             {
-                this.BackColor = (IsDarkMode() ? GPalette.CodeRed_Highlight : GPalette.CodePurple_Highlight);
+                this.BackColor = (IsDarkMode() ? GPalette.CodeRed_Highlight : GPalette.CodeMagenta_Highlight);
             }
         }
 
         private void OnMouseLeave()
         {
-            this.BackColor = (IsDarkMode() ? GPalette.CodeRed : GPalette.CodePurple);
+            this.BackColor = (IsDarkMode() ? GPalette.CodeRed : GPalette.CodeMagenta);
         }
 
         public event EventHandler OnButtonClick = null;

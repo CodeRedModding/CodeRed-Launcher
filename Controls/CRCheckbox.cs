@@ -14,6 +14,7 @@ namespace CodeRedLauncher.Controls
         private IconStore m_checkedIcons = new IconStore();
         private bool m_enabled = true;
         private bool m_checked = false;
+        private bool m_hidden = false;
 
         public bool IsDarkMode()
         {
@@ -175,6 +176,24 @@ namespace CodeRedLauncher.Controls
             }
         }
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
+        public bool Hidden
+        {
+            get
+            {
+                return m_hidden;
+            }
+            set
+            {
+                m_hidden = value;
+                this.Visible = !value;
+                IconImg.Visible = !value;
+                TextLbl.Visible = !value;
+                CheckImg.Visible = !value;
+                OnThemeUpdated();
+            }
+        }
+
         public CRCheckbox()
         {
             InitializeComponent();
@@ -186,8 +205,8 @@ namespace CodeRedLauncher.Controls
             m_uncheckedIcons.IconTheme = m_icons.IconTheme;
             m_checkedIcons.Theme = Theme;
             m_checkedIcons.IconTheme = m_icons.IconTheme;
-            TextLbl.ForeColor = (IsDarkMode() ? GPalette.White : GPalette.Black);
             IconImg.BackgroundImage = m_icons.GetIcon();
+            TextLbl.ForeColor = (IsDarkMode() ? GPalette.White : GPalette.Black);
             CheckImg.BackgroundImage = (BoxChecked ? m_checkedIcons.GetIcon() : m_uncheckedIcons.GetIcon());
             Invalidate();
         }

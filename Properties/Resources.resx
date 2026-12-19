@@ -130,9 +130,6 @@
   <data name="Refresh_White" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Refresh_White.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="Lock_Red" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Lock_Red.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
   <data name="TR0_Red" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\TR0_Red.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
@@ -144,6 +141,9 @@
   </data>
   <data name="Mouse_Red" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Mouse_Red.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Left_Red" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Left_Red.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="Message_Purple" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Message_Purple.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -202,9 +202,6 @@
   <data name="Folders_White" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Folders_White.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="Install_Purple" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Install_Purple.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
   <data name="Bread_Purple" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Bread_Purple.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
@@ -214,8 +211,8 @@
   <data name="Mouse_White" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Mouse_White.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="Calendar_Purple" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Calendar_Purple.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="Checkbox_White" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Checkbox_White.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="Database_Purple" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Database_Purple.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -234,6 +231,9 @@
   </data>
   <data name="Folder_Red" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Folder_Red.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Download_White" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Download_White.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="Box_White" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Box_White.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -255,6 +255,9 @@
   </data>
   <data name="List_Purple" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\List_Purple.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Calendar_Purple" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Calendar_Purple.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="Windows_Purple" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Windows_Purple.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -316,6 +319,12 @@
   <data name="Message_White" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Message_White.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="TL2_Purple" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\TL2_Purple.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Install_White" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Install_White.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="Server_Purple" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Server_Purple.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
@@ -334,11 +343,11 @@
   <data name="Lock_White" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Lock_White.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="Palette_Purple" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Palette_Purple.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
   <data name="Tag_White" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Tag_White.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="TR2_Red" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\TR2_Red.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="TL0_Purple" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\TL0_Purple.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -352,6 +361,9 @@
   <data name="Account_White" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Account_White.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="About_Black" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\About_Black.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="Exit_Purple" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Exit_Purple.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
@@ -361,11 +373,11 @@
   <data name="Discord_Purple" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Discord_Purple.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="TR2_Red" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\TR2_Red.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
   <data name="Account_Purple" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Account_Purple.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="TL1_Red" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\TL1_Red.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="Settings_Black" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Settings_Black.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -375,9 +387,6 @@
   </data>
   <data name="Shield_White" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Shield_White.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Eye_Red" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Eye_Red.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="Open_White" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Open_White.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -406,6 +415,9 @@
   <data name="Note_Red" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Note_Red.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="TL1_Purple" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\TL1_Purple.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="BR0_Red" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\BR0_Red.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
@@ -415,17 +427,14 @@
   <data name="BR0_Purple" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\BR0_Purple.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="BR1_Black" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\BR1_Black.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Download_White" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Download_White.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
   <data name="Dashboard_White" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Dashboard_White.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="Install_White" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Install_White.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="TL2_Red" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\TL2_Red.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="BR1_Black" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\BR1_Black.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="Server_Red" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Server_Red.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -442,8 +451,8 @@
   <data name="Note_White" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Note_White.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="About_Black" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\About_Black.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="Install_Purple" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Install_Purple.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="Download_Purple" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Download_Purple.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -523,17 +532,20 @@
   <data name="Yes_Red" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Yes_Red.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="Left_Red" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Left_Red.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="Palette_Purple" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Palette_Purple.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="Changelog_Purple" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Changelog_Purple.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="TR1_Red" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\TR1_Red.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="Hourglass_White" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Hourglass_White.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="TR1_Red" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\TR1_Red.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="Eye_Red" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Eye_Red.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="Exit_White" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Exit_White.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -574,8 +586,8 @@
   <data name="BR1_White" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\BR1_White.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="Checkbox_White" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Checkbox_White.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="Lock_Red" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Lock_Red.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="TR2_Purple" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\TR2_Purple.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -586,16 +598,10 @@
   <data name="Stack_Red" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Stack_Red.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="TL2_Purple" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\TL2_Purple.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="Git_Red" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Git_Red.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="TL2_Red" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\TL2_Red.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="TL1_Purple" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\TL1_Purple.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="TL1_Red" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\TL1_Red.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="Git_Purple" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Git_Purple.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
 </root>

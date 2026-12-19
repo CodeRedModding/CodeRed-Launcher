@@ -33,6 +33,8 @@ namespace CodeRedLauncher
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainFrm));
             TabCtrl = new System.Windows.Forms.TabControl();
             AboutTab = new System.Windows.Forms.TabPage();
+            CheckUpdatesLbl = new System.Windows.Forms.Label();
+            SourceInfoCtrl = new CodeRedLauncher.Controls.CRAboutInfo();
             AboutArtTRImg = new System.Windows.Forms.PictureBox();
             EasterEggImg = new System.Windows.Forms.PictureBox();
             PlatformInfoCtrl = new CodeRedLauncher.Controls.CRAboutInfo();
@@ -83,15 +85,19 @@ namespace CodeRedLauncher
             ExitTabBtn = new CodeRedLauncher.Controls.CRTab();
             NewsTabBtn = new CodeRedLauncher.Controls.CRTab();
             DashboardTabBtn = new CodeRedLauncher.Controls.CRTab();
-            OfflinePopup = new CodeRedLauncher.Controls.CROfflinePopup();
             DuplicatePopup = new CodeRedLauncher.Controls.CRDupePopup();
             PathPopup = new CodeRedLauncher.Controls.CRPathPopup();
             InstallPopup = new CodeRedLauncher.Controls.CRInstallPopup();
             UpdatePopup = new CodeRedLauncher.Controls.CRUpdatePopup();
+            OfflinePopup = new CodeRedLauncher.Controls.CROfflinePopup();
             TitleBar = new CodeRedLauncher.Controls.CRTitleBar();
             ProcessTmr = new System.Windows.Forms.Timer(components);
             InjectTmr = new System.Windows.Forms.Timer(components);
             TrayIcon = new System.Windows.Forms.NotifyIcon(components);
+            TrayContextMenu = new System.Windows.Forms.ContextMenuStrip(components);
+            ShowContextMenu = new System.Windows.Forms.ToolStripMenuItem();
+            HideContextMenu = new System.Windows.Forms.ToolStripMenuItem();
+            ExitContextMenu = new System.Windows.Forms.ToolStripMenuItem();
             UpdateTmr = new System.Windows.Forms.Timer(components);
             TabCtrl.SuspendLayout();
             AboutTab.SuspendLayout();
@@ -108,6 +114,7 @@ namespace CodeRedLauncher
             ((System.ComponentModel.ISupportInitialize)SettingsArtTRImg).BeginInit();
             BackgroundPnl.SuspendLayout();
             TabPnl.SuspendLayout();
+            TrayContextMenu.SuspendLayout();
             SuspendLayout();
             // 
             // TabCtrl
@@ -127,6 +134,8 @@ namespace CodeRedLauncher
             // 
             AboutTab.BackColor = System.Drawing.Color.FromArgb(30, 31, 34);
             AboutTab.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            AboutTab.Controls.Add(CheckUpdatesLbl);
+            AboutTab.Controls.Add(SourceInfoCtrl);
             AboutTab.Controls.Add(AboutArtTRImg);
             AboutTab.Controls.Add(EasterEggImg);
             AboutTab.Controls.Add(PlatformInfoCtrl);
@@ -146,6 +155,37 @@ namespace CodeRedLauncher
             AboutTab.TabIndex = 5;
             AboutTab.Text = "About";
             // 
+            // CheckUpdatesLbl
+            // 
+            CheckUpdatesLbl.Anchor = System.Windows.Forms.AnchorStyles.None;
+            CheckUpdatesLbl.BackColor = System.Drawing.Color.Transparent;
+            CheckUpdatesLbl.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+            CheckUpdatesLbl.ForeColor = System.Drawing.Color.FromArgb(255, 50, 37);
+            CheckUpdatesLbl.Location = new System.Drawing.Point(675, 490);
+            CheckUpdatesLbl.Name = "CheckUpdatesLbl";
+            CheckUpdatesLbl.Size = new System.Drawing.Size(145, 35);
+            CheckUpdatesLbl.TabIndex = 80;
+            CheckUpdatesLbl.Text = "No updates found!";
+            CheckUpdatesLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            CheckUpdatesLbl.Visible = false;
+            // 
+            // SourceInfoCtrl
+            // 
+            SourceInfoCtrl.BackColor = System.Drawing.Color.Transparent;
+            SourceInfoCtrl.DescriptionFont = new System.Drawing.Font("Segoe UI", 9.75F);
+            SourceInfoCtrl.DescriptionText = "Loading...";
+            SourceInfoCtrl.Hidden = false;
+            SourceInfoCtrl.Hyperlink = true;
+            SourceInfoCtrl.IconDark = Properties.Resources.Git_Red;
+            SourceInfoCtrl.IconLight = Properties.Resources.Git_Purple;
+            SourceInfoCtrl.Location = new System.Drawing.Point(35, 260);
+            SourceInfoCtrl.Name = "SourceInfoCtrl";
+            SourceInfoCtrl.Size = new System.Drawing.Size(450, 35);
+            SourceInfoCtrl.TabIndex = 79;
+            SourceInfoCtrl.Theme = CodeRedLauncher.Controls.ControlTheme.Dark;
+            SourceInfoCtrl.TitleFont = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
+            SourceInfoCtrl.TitleText = "Source";
+            // 
             // AboutArtTRImg
             // 
             AboutArtTRImg.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
@@ -164,7 +204,7 @@ namespace CodeRedLauncher
             EasterEggImg.BackColor = System.Drawing.Color.Transparent;
             EasterEggImg.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             EasterEggImg.Cursor = System.Windows.Forms.Cursors.Hand;
-            EasterEggImg.Location = new System.Drawing.Point(675, 475);
+            EasterEggImg.Location = new System.Drawing.Point(195, 490);
             EasterEggImg.Name = "EasterEggImg";
             EasterEggImg.Size = new System.Drawing.Size(35, 35);
             EasterEggImg.TabIndex = 75;
@@ -176,6 +216,7 @@ namespace CodeRedLauncher
             PlatformInfoCtrl.BackColor = System.Drawing.Color.Transparent;
             PlatformInfoCtrl.DescriptionFont = new System.Drawing.Font("Segoe UI", 9.75F);
             PlatformInfoCtrl.DescriptionText = "Loading...";
+            PlatformInfoCtrl.Hidden = false;
             PlatformInfoCtrl.Hyperlink = false;
             PlatformInfoCtrl.IconDark = Properties.Resources.Rocket_Red;
             PlatformInfoCtrl.IconLight = Properties.Resources.Rocket_Purple;
@@ -192,6 +233,7 @@ namespace CodeRedLauncher
             BuildInfoCtrl.BackColor = System.Drawing.Color.Transparent;
             BuildInfoCtrl.DescriptionFont = new System.Drawing.Font("Segoe UI", 9.75F);
             BuildInfoCtrl.DescriptionText = "Loading...";
+            BuildInfoCtrl.Hidden = false;
             BuildInfoCtrl.Hyperlink = false;
             BuildInfoCtrl.IconDark = Properties.Resources.Drive_Red;
             BuildInfoCtrl.IconLight = Properties.Resources.Drive_Purple;
@@ -208,6 +250,7 @@ namespace CodeRedLauncher
             PsyonixInfoCtrl.BackColor = System.Drawing.Color.Transparent;
             PsyonixInfoCtrl.DescriptionFont = new System.Drawing.Font("Segoe UI", 9.75F);
             PsyonixInfoCtrl.DescriptionText = "Loading...";
+            PsyonixInfoCtrl.Hidden = false;
             PsyonixInfoCtrl.Hyperlink = false;
             PsyonixInfoCtrl.IconDark = Properties.Resources.Server_Red;
             PsyonixInfoCtrl.IconLight = Properties.Resources.Server_Purple;
@@ -224,6 +267,7 @@ namespace CodeRedLauncher
             ModuleInfoCtrl.BackColor = System.Drawing.Color.Transparent;
             ModuleInfoCtrl.DescriptionFont = new System.Drawing.Font("Segoe UI", 9.75F);
             ModuleInfoCtrl.DescriptionText = "Loading...";
+            ModuleInfoCtrl.Hidden = false;
             ModuleInfoCtrl.Hyperlink = false;
             ModuleInfoCtrl.IconDark = Properties.Resources.Database_Red;
             ModuleInfoCtrl.IconLight = Properties.Resources.Database_Purple;
@@ -240,6 +284,7 @@ namespace CodeRedLauncher
             LauncherInfoCtrl.BackColor = System.Drawing.Color.Transparent;
             LauncherInfoCtrl.DescriptionFont = new System.Drawing.Font("Segoe UI", 9.75F);
             LauncherInfoCtrl.DescriptionText = "Loading...";
+            LauncherInfoCtrl.Hidden = false;
             LauncherInfoCtrl.Hyperlink = false;
             LauncherInfoCtrl.IconDark = Properties.Resources.Box_Red;
             LauncherInfoCtrl.IconLight = Properties.Resources.Box_Purple;
@@ -256,12 +301,13 @@ namespace CodeRedLauncher
             WebsiteInfoCtrl.BackColor = System.Drawing.Color.Transparent;
             WebsiteInfoCtrl.DescriptionFont = new System.Drawing.Font("Segoe UI", 9.75F);
             WebsiteInfoCtrl.DescriptionText = "https://coderedmodding.github.io/";
+            WebsiteInfoCtrl.Hidden = false;
             WebsiteInfoCtrl.Hyperlink = true;
             WebsiteInfoCtrl.IconDark = Properties.Resources.Website_Red;
             WebsiteInfoCtrl.IconLight = Properties.Resources.Website_Purple;
-            WebsiteInfoCtrl.Location = new System.Drawing.Point(35, 260);
+            WebsiteInfoCtrl.Location = new System.Drawing.Point(35, 305);
             WebsiteInfoCtrl.Name = "WebsiteInfoCtrl";
-            WebsiteInfoCtrl.Size = new System.Drawing.Size(435, 35);
+            WebsiteInfoCtrl.Size = new System.Drawing.Size(450, 35);
             WebsiteInfoCtrl.TabIndex = 36;
             WebsiteInfoCtrl.Theme = CodeRedLauncher.Controls.ControlTheme.Dark;
             WebsiteInfoCtrl.TitleFont = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
@@ -272,12 +318,13 @@ namespace CodeRedLauncher
             DiscordInfoCtrl.BackColor = System.Drawing.Color.Transparent;
             DiscordInfoCtrl.DescriptionFont = new System.Drawing.Font("Segoe UI", 9.75F);
             DiscordInfoCtrl.DescriptionText = "https://discord.gg/";
+            DiscordInfoCtrl.Hidden = false;
             DiscordInfoCtrl.Hyperlink = true;
             DiscordInfoCtrl.IconDark = Properties.Resources.Discord_Red;
             DiscordInfoCtrl.IconLight = Properties.Resources.Discord_Purple;
-            DiscordInfoCtrl.Location = new System.Drawing.Point(35, 305);
+            DiscordInfoCtrl.Location = new System.Drawing.Point(35, 350);
             DiscordInfoCtrl.Name = "DiscordInfoCtrl";
-            DiscordInfoCtrl.Size = new System.Drawing.Size(435, 35);
+            DiscordInfoCtrl.Size = new System.Drawing.Size(450, 35);
             DiscordInfoCtrl.TabIndex = 34;
             DiscordInfoCtrl.Theme = CodeRedLauncher.Controls.ControlTheme.Dark;
             DiscordInfoCtrl.TitleFont = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
@@ -288,12 +335,13 @@ namespace CodeRedLauncher
             DonateInfoCtrl.BackColor = System.Drawing.Color.Transparent;
             DonateInfoCtrl.DescriptionFont = new System.Drawing.Font("Segoe UI", 9.75F);
             DonateInfoCtrl.DescriptionText = "https://ko-fi.com/coderedmodding/";
+            DonateInfoCtrl.Hidden = false;
             DonateInfoCtrl.Hyperlink = true;
             DonateInfoCtrl.IconDark = Properties.Resources.Coffee_Red;
             DonateInfoCtrl.IconLight = Properties.Resources.Coffee_Purple;
-            DonateInfoCtrl.Location = new System.Drawing.Point(35, 350);
+            DonateInfoCtrl.Location = new System.Drawing.Point(35, 395);
             DonateInfoCtrl.Name = "DonateInfoCtrl";
-            DonateInfoCtrl.Size = new System.Drawing.Size(435, 35);
+            DonateInfoCtrl.Size = new System.Drawing.Size(450, 35);
             DonateInfoCtrl.TabIndex = 33;
             DonateInfoCtrl.Theme = CodeRedLauncher.Controls.ControlTheme.Dark;
             DonateInfoCtrl.TitleFont = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
@@ -304,12 +352,13 @@ namespace CodeRedLauncher
             RemixInfoCtrl.BackColor = System.Drawing.Color.Transparent;
             RemixInfoCtrl.DescriptionFont = new System.Drawing.Font("Segoe UI", 9.75F);
             RemixInfoCtrl.DescriptionText = "https://remixicon.com/";
+            RemixInfoCtrl.Hidden = false;
             RemixInfoCtrl.Hyperlink = true;
             RemixInfoCtrl.IconDark = Properties.Resources.Remix_Red;
             RemixInfoCtrl.IconLight = Properties.Resources.Remix_Purple;
-            RemixInfoCtrl.Location = new System.Drawing.Point(35, 395);
+            RemixInfoCtrl.Location = new System.Drawing.Point(35, 440);
             RemixInfoCtrl.Name = "RemixInfoCtrl";
-            RemixInfoCtrl.Size = new System.Drawing.Size(435, 35);
+            RemixInfoCtrl.Size = new System.Drawing.Size(450, 35);
             RemixInfoCtrl.TabIndex = 32;
             RemixInfoCtrl.Theme = CodeRedLauncher.Controls.ControlTheme.Dark;
             RemixInfoCtrl.TitleFont = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
@@ -324,9 +373,10 @@ namespace CodeRedLauncher
             CheckUpdatesBtn.DisplayText = "Check for Updates";
             CheckUpdatesBtn.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
             CheckUpdatesBtn.ForeColor = System.Drawing.Color.FromArgb(242, 243, 245);
+            CheckUpdatesBtn.Hidden = false;
             CheckUpdatesBtn.IconDark = Properties.Resources.Refresh_White;
             CheckUpdatesBtn.IconLight = Properties.Resources.Refresh_White;
-            CheckUpdatesBtn.Location = new System.Drawing.Point(240, 475);
+            CheckUpdatesBtn.Location = new System.Drawing.Point(240, 490);
             CheckUpdatesBtn.Name = "CheckUpdatesBtn";
             CheckUpdatesBtn.Size = new System.Drawing.Size(426, 35);
             CheckUpdatesBtn.TabIndex = 31;
@@ -368,6 +418,7 @@ namespace CodeRedLauncher
             VersionCtrl.DescriptionFont = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
             VersionCtrl.DescriptionText = "Loading...";
             VersionCtrl.ForeColor = System.Drawing.Color.FromArgb(235, 235, 235);
+            VersionCtrl.Hidden = false;
             VersionCtrl.IconDescDark = Properties.Resources.Note_Red;
             VersionCtrl.IconDescLight = Properties.Resources.Note_Purple;
             VersionCtrl.IconTitleDark = Properties.Resources.Shield_Red;
@@ -388,6 +439,7 @@ namespace CodeRedLauncher
             ChangelogCtrl.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             ChangelogCtrl.BackColor = System.Drawing.Color.FromArgb(40, 42, 45);
             ChangelogCtrl.DescriptionFont = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
+            ChangelogCtrl.Hidden = false;
             ChangelogCtrl.IconLauncherDark = Properties.Resources.Rocket_Red;
             ChangelogCtrl.IconLauncherLight = Properties.Resources.Rocket_Purple;
             ChangelogCtrl.IconModuleDark = Properties.Resources.Changelog_Red;
@@ -420,6 +472,7 @@ namespace CodeRedLauncher
             ProcessCtrl.DescriptionFont = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
             ProcessCtrl.DescriptionText = "Loading...";
             ProcessCtrl.ForeColor = System.Drawing.Color.FromArgb(235, 235, 235);
+            ProcessCtrl.Hidden = false;
             ProcessCtrl.IconDescDark = Properties.Resources.List_Red;
             ProcessCtrl.IconDescLight = Properties.Resources.List_Purple;
             ProcessCtrl.IconTitleDark = Properties.Resources.Rocket_Red;
@@ -455,6 +508,7 @@ namespace CodeRedLauncher
             ManualInjectBtn.DisplayText = "Manually Inject";
             ManualInjectBtn.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
             ManualInjectBtn.ForeColor = System.Drawing.Color.FromArgb(235, 235, 235);
+            ManualInjectBtn.Hidden = false;
             ManualInjectBtn.IconDark = Properties.Resources.Mouse_White;
             ManualInjectBtn.IconLight = Properties.Resources.Mouse_White;
             ManualInjectBtn.Location = new System.Drawing.Point(288, 530);
@@ -482,6 +536,7 @@ namespace CodeRedLauncher
             // 
             NewsCtrl.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             NewsCtrl.BackColor = System.Drawing.Color.FromArgb(50, 50, 55);
+            NewsCtrl.Hidden = false;
             NewsCtrl.Location = new System.Drawing.Point(23, 25);
             NewsCtrl.Name = "NewsCtrl";
             NewsCtrl.NewsAuthor = "Loading...";
@@ -559,6 +614,7 @@ namespace CodeRedLauncher
             AutoInstallBx.DisplayFont = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
             AutoInstallBx.DisplayText = "Automatically install updates";
             AutoInstallBx.ForeColor = System.Drawing.Color.FromArgb(242, 243, 245);
+            AutoInstallBx.Hidden = false;
             AutoInstallBx.IconDark = Properties.Resources.Install_Red;
             AutoInstallBx.IconLight = Properties.Resources.Install_Purple;
             AutoInstallBx.Location = new System.Drawing.Point(35, 80);
@@ -604,6 +660,7 @@ namespace CodeRedLauncher
             HideWhenMinimizedBx.DisplayFont = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
             HideWhenMinimizedBx.DisplayText = "Hide when minimized";
             HideWhenMinimizedBx.ForeColor = System.Drawing.Color.FromArgb(235, 235, 235);
+            HideWhenMinimizedBx.Hidden = false;
             HideWhenMinimizedBx.IconDark = Properties.Resources.Spy_Red;
             HideWhenMinimizedBx.IconLight = Properties.Resources.Spy_Purple;
             HideWhenMinimizedBx.Location = new System.Drawing.Point(35, 260);
@@ -620,6 +677,7 @@ namespace CodeRedLauncher
             InstallPathLbl.BackColor = System.Drawing.Color.Transparent;
             InstallPathLbl.DisplayFont = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
             InstallPathLbl.DisplayText = "Install path";
+            InstallPathLbl.Hidden = false;
             InstallPathLbl.IconDark = Properties.Resources.Folder_Red;
             InstallPathLbl.IconLight = Properties.Resources.Folder_Purple;
             InstallPathLbl.IconSize = CodeRedLauncher.Controls.IconSizes.Medium;
@@ -640,6 +698,7 @@ namespace CodeRedLauncher
             LightModeBx.DisplayFont = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
             LightModeBx.DisplayText = "Blind me with the power of the sun";
             LightModeBx.ForeColor = System.Drawing.Color.FromArgb(242, 243, 245);
+            LightModeBx.Hidden = false;
             LightModeBx.IconDark = Properties.Resources.Sun_Red;
             LightModeBx.IconLight = Properties.Resources.Sun_Purple;
             LightModeBx.Location = new System.Drawing.Point(35, 395);
@@ -662,6 +721,7 @@ namespace CodeRedLauncher
             ManualInjectBx.DisplayFont = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
             ManualInjectBx.DisplayText = "Manually inject instead of delay";
             ManualInjectBx.ForeColor = System.Drawing.Color.FromArgb(242, 243, 245);
+            ManualInjectBx.Hidden = false;
             ManualInjectBx.IconDark = Properties.Resources.Mouse_Red;
             ManualInjectBx.IconLight = Properties.Resources.Mouse_Purple;
             ManualInjectBx.Location = new System.Drawing.Point(35, 350);
@@ -681,6 +741,7 @@ namespace CodeRedLauncher
             InstallPathBx.DisplayFont = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold);
             InstallPathBx.DisplayText = "Loading...";
             InstallPathBx.ForeColor = System.Drawing.Color.FromArgb(235, 235, 235);
+            InstallPathBx.Hidden = false;
             InstallPathBx.Location = new System.Drawing.Point(192, 490);
             InstallPathBx.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             InstallPathBx.Name = "InstallPathBx";
@@ -698,6 +759,7 @@ namespace CodeRedLauncher
             OpenFolderBtn.DisplayText = "Open Install Path";
             OpenFolderBtn.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
             OpenFolderBtn.ForeColor = System.Drawing.Color.FromArgb(242, 243, 245);
+            OpenFolderBtn.Hidden = false;
             OpenFolderBtn.IconDark = Properties.Resources.Open_White;
             OpenFolderBtn.IconLight = Properties.Resources.Open_White;
             OpenFolderBtn.Location = new System.Drawing.Point(135, 540);
@@ -713,9 +775,10 @@ namespace CodeRedLauncher
             ExportLogsBtn.BackColor = System.Drawing.Color.FromArgb(255, 50, 37);
             ExportLogsBtn.ButtonEnabled = true;
             ExportLogsBtn.DisplayFont = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
-            ExportLogsBtn.DisplayText = "Export Crash Logs";
+            ExportLogsBtn.DisplayText = "Export Debug Logs";
             ExportLogsBtn.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
             ExportLogsBtn.ForeColor = System.Drawing.Color.FromArgb(242, 243, 245);
+            ExportLogsBtn.Hidden = false;
             ExportLogsBtn.IconDark = Properties.Resources.Zip_White;
             ExportLogsBtn.IconLight = Properties.Resources.Zip_White;
             ExportLogsBtn.Location = new System.Drawing.Point(467, 540);
@@ -736,6 +799,7 @@ namespace CodeRedLauncher
             InjectAllInstancesBx.DisplayFont = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
             InjectAllInstancesBx.DisplayText = "Inject into all game instances";
             InjectAllInstancesBx.ForeColor = System.Drawing.Color.FromArgb(242, 243, 245);
+            InjectAllInstancesBx.Hidden = false;
             InjectAllInstancesBx.IconDark = Properties.Resources.Stack_Red;
             InjectAllInstancesBx.IconLight = Properties.Resources.Stack_Purple;
             InjectAllInstancesBx.Location = new System.Drawing.Point(35, 305);
@@ -758,6 +822,7 @@ namespace CodeRedLauncher
             MinimizeOnStartupBx.DisplayFont = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
             MinimizeOnStartupBx.DisplayText = "Minimize on startup";
             MinimizeOnStartupBx.ForeColor = System.Drawing.Color.FromArgb(242, 243, 245);
+            MinimizeOnStartupBx.Hidden = false;
             MinimizeOnStartupBx.IconDark = Properties.Resources.Eye_Red;
             MinimizeOnStartupBx.IconLight = Properties.Resources.Eye_Purple;
             MinimizeOnStartupBx.Location = new System.Drawing.Point(35, 215);
@@ -780,6 +845,7 @@ namespace CodeRedLauncher
             RunOnStartupBx.DisplayFont = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
             RunOnStartupBx.DisplayText = "Run on windows startup";
             RunOnStartupBx.ForeColor = System.Drawing.Color.FromArgb(242, 243, 245);
+            RunOnStartupBx.Hidden = false;
             RunOnStartupBx.IconDark = Properties.Resources.Windows_Red;
             RunOnStartupBx.IconLight = Properties.Resources.Windows_Purple;
             RunOnStartupBx.Location = new System.Drawing.Point(35, 170);
@@ -800,8 +866,9 @@ namespace CodeRedLauncher
             PreventInjectionBx.CheckedDark = Properties.Resources.Checkbox_White;
             PreventInjectionBx.CheckedLight = Properties.Resources.Checkbox_Black;
             PreventInjectionBx.DisplayFont = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
-            PreventInjectionBx.DisplayText = "Prevent injection if easy anti-cheat is detected";
+            PreventInjectionBx.DisplayText = "Prevent injection when out of date";
             PreventInjectionBx.ForeColor = System.Drawing.Color.FromArgb(242, 243, 245);
+            PreventInjectionBx.Hidden = false;
             PreventInjectionBx.IconDark = Properties.Resources.Lock_Red;
             PreventInjectionBx.IconLight = Properties.Resources.Lock_Purple;
             PreventInjectionBx.Location = new System.Drawing.Point(35, 125);
@@ -824,6 +891,7 @@ namespace CodeRedLauncher
             AutoCheckUpdatesBx.DisplayFont = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
             AutoCheckUpdatesBx.DisplayText = "Automatically check for updates";
             AutoCheckUpdatesBx.ForeColor = System.Drawing.Color.FromArgb(242, 243, 245);
+            AutoCheckUpdatesBx.Hidden = false;
             AutoCheckUpdatesBx.IconDark = Properties.Resources.Download_Red;
             AutoCheckUpdatesBx.IconLight = Properties.Resources.Download_Purple;
             AutoCheckUpdatesBx.Location = new System.Drawing.Point(35, 35);
@@ -843,6 +911,7 @@ namespace CodeRedLauncher
             InjectionTimeoutBx.DisplayFont = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
             InjectionTimeoutBx.ForeColor = System.Drawing.Color.FromArgb(242, 243, 245);
             InjectionTimeoutBx.Hexadecimal = false;
+            InjectionTimeoutBx.Hidden = false;
             InjectionTimeoutBx.Increment = 1;
             InjectionTimeoutBx.Location = new System.Drawing.Point(192, 440);
             InjectionTimeoutBx.MaximumValue = 300000;
@@ -860,6 +929,7 @@ namespace CodeRedLauncher
             InjectionTimeoutLbl.BackColor = System.Drawing.Color.Transparent;
             InjectionTimeoutLbl.DisplayFont = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
             InjectionTimeoutLbl.DisplayText = "Injection delay";
+            InjectionTimeoutLbl.Hidden = false;
             InjectionTimeoutLbl.IconDark = Properties.Resources.Hourglass_Red;
             InjectionTimeoutLbl.IconLight = Properties.Resources.Hourglass_Purple;
             InjectionTimeoutLbl.IconSize = CodeRedLauncher.Controls.IconSizes.Medium;
@@ -878,6 +948,7 @@ namespace CodeRedLauncher
             InstallPathBtn.DisplayText = "Change";
             InstallPathBtn.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
             InstallPathBtn.ForeColor = System.Drawing.Color.FromArgb(242, 243, 245);
+            InstallPathBtn.Hidden = false;
             InstallPathBtn.IconDark = Properties.Resources.Folders_White;
             InstallPathBtn.IconLight = Properties.Resources.Folders_White;
             InstallPathBtn.Location = new System.Drawing.Point(467, 490);
@@ -893,11 +964,11 @@ namespace CodeRedLauncher
             BackgroundPnl.BackColor = System.Drawing.Color.FromArgb(16, 16, 16);
             BackgroundPnl.Controls.Add(TabPnl);
             BackgroundPnl.Controls.Add(TabCtrl);
-            BackgroundPnl.Controls.Add(OfflinePopup);
             BackgroundPnl.Controls.Add(DuplicatePopup);
             BackgroundPnl.Controls.Add(PathPopup);
             BackgroundPnl.Controls.Add(InstallPopup);
             BackgroundPnl.Controls.Add(UpdatePopup);
+            BackgroundPnl.Controls.Add(OfflinePopup);
             BackgroundPnl.Controls.Add(TitleBar);
             BackgroundPnl.Location = new System.Drawing.Point(1, 1);
             BackgroundPnl.Name = "BackgroundPnl";
@@ -922,6 +993,7 @@ namespace CodeRedLauncher
             // 
             AboutTabBtn.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             AboutTabBtn.BackColor = System.Drawing.Color.Transparent;
+            AboutTabBtn.Hidden = false;
             AboutTabBtn.IconDark = Properties.Resources.About_White;
             AboutTabBtn.IconDarkSelected = Properties.Resources.About_Red;
             AboutTabBtn.IconLight = Properties.Resources.About_Black;
@@ -939,6 +1011,7 @@ namespace CodeRedLauncher
             // 
             SettingsTabBtn.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             SettingsTabBtn.BackColor = System.Drawing.Color.Transparent;
+            SettingsTabBtn.Hidden = false;
             SettingsTabBtn.IconDark = Properties.Resources.Settings_White;
             SettingsTabBtn.IconDarkSelected = Properties.Resources.Settings_Red;
             SettingsTabBtn.IconLight = Properties.Resources.Settings_Black;
@@ -956,6 +1029,7 @@ namespace CodeRedLauncher
             // 
             ExitTabBtn.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             ExitTabBtn.BackColor = System.Drawing.Color.Transparent;
+            ExitTabBtn.Hidden = false;
             ExitTabBtn.IconDark = Properties.Resources.Exit_White;
             ExitTabBtn.IconDarkSelected = Properties.Resources.Exit_Red;
             ExitTabBtn.IconLight = Properties.Resources.Exit_Black;
@@ -973,6 +1047,7 @@ namespace CodeRedLauncher
             // 
             NewsTabBtn.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             NewsTabBtn.BackColor = System.Drawing.Color.Transparent;
+            NewsTabBtn.Hidden = false;
             NewsTabBtn.IconDark = Properties.Resources.News_White;
             NewsTabBtn.IconDarkSelected = Properties.Resources.News_Red;
             NewsTabBtn.IconLight = Properties.Resources.News_Black;
@@ -990,6 +1065,7 @@ namespace CodeRedLauncher
             // 
             DashboardTabBtn.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             DashboardTabBtn.BackColor = System.Drawing.Color.FromArgb(45, 45, 50);
+            DashboardTabBtn.Hidden = false;
             DashboardTabBtn.IconDark = Properties.Resources.Dashboard_White;
             DashboardTabBtn.IconDarkSelected = Properties.Resources.Dashboard_Red;
             DashboardTabBtn.IconLight = Properties.Resources.Dashboard_Black;
@@ -1002,28 +1078,6 @@ namespace CodeRedLauncher
             DashboardTabBtn.TabIndex = 0;
             DashboardTabBtn.Theme = CodeRedLauncher.Controls.ControlTheme.Dark;
             DashboardTabBtn.OnTabClick += DashboardTabBtn_OnTabClick;
-            // 
-            // OfflinePopup
-            // 
-            OfflinePopup.AcceptDark = Properties.Resources.Offline_White;
-            OfflinePopup.AcceptLight = Properties.Resources.Offline_White;
-            OfflinePopup.AltDark = Properties.Resources.Yes_White;
-            OfflinePopup.AltLight = Properties.Resources.Yes_White;
-            OfflinePopup.BackColor = System.Drawing.Color.FromArgb(30, 30, 31);
-            OfflinePopup.BoundForm = null;
-            OfflinePopup.BoundTitle = null;
-            OfflinePopup.DenyDark = Properties.Resources.No_White;
-            OfflinePopup.DenyLight = Properties.Resources.No_White;
-            OfflinePopup.Location = new System.Drawing.Point(0, 0);
-            OfflinePopup.Name = "OfflinePopup";
-            OfflinePopup.Size = new System.Drawing.Size(970, 630);
-            OfflinePopup.TabIndex = 8;
-            OfflinePopup.Theme = CodeRedLauncher.Controls.ControlTheme.Dark;
-            OfflinePopup.View = CodeRedLauncher.Controls.OfflineViews.Default;
-            OfflinePopup.Visible = false;
-            OfflinePopup.ButtonClickAccept += OfflinePopup_ButtonClickAccept;
-            OfflinePopup.ButtonClickDeny += OfflinePopup_ButtonClickDeny;
-            OfflinePopup.ButtonClickAlt += OfflinePopup_ButtonClickAlt;
             // 
             // DuplicatePopup
             // 
@@ -1099,6 +1153,28 @@ namespace CodeRedLauncher
             UpdatePopup.ButtonClickAccept += UpdatePopup_ButtonClickAccept;
             UpdatePopup.ButtonClickDeny += UpdatePopup_ButtonClickDeny;
             // 
+            // OfflinePopup
+            // 
+            OfflinePopup.AcceptDark = Properties.Resources.Offline_White;
+            OfflinePopup.AcceptLight = Properties.Resources.Offline_White;
+            OfflinePopup.AltDark = Properties.Resources.Yes_White;
+            OfflinePopup.AltLight = Properties.Resources.Yes_White;
+            OfflinePopup.BackColor = System.Drawing.Color.FromArgb(30, 30, 31);
+            OfflinePopup.BoundForm = null;
+            OfflinePopup.BoundTitle = null;
+            OfflinePopup.DenyDark = Properties.Resources.No_White;
+            OfflinePopup.DenyLight = Properties.Resources.No_White;
+            OfflinePopup.Location = new System.Drawing.Point(0, 0);
+            OfflinePopup.Name = "OfflinePopup";
+            OfflinePopup.Size = new System.Drawing.Size(970, 630);
+            OfflinePopup.TabIndex = 8;
+            OfflinePopup.Theme = CodeRedLauncher.Controls.ControlTheme.Dark;
+            OfflinePopup.View = CodeRedLauncher.Controls.OfflineViews.Default;
+            OfflinePopup.Visible = false;
+            OfflinePopup.ButtonClickAccept += OfflinePopup_ButtonClickAccept;
+            OfflinePopup.ButtonClickDeny += OfflinePopup_ButtonClickDeny;
+            OfflinePopup.ButtonClickAlt += OfflinePopup_ButtonClickAlt;
+            // 
             // TitleBar
             // 
             TitleBar.BackColor = System.Drawing.Color.FromArgb(50, 50, 55);
@@ -1106,6 +1182,7 @@ namespace CodeRedLauncher
             TitleBar.DisplayText = "CODERED LAUNCHER";
             TitleBar.Dock = System.Windows.Forms.DockStyle.Top;
             TitleBar.ForeColor = System.Drawing.Color.FromArgb(242, 243, 245);
+            TitleBar.Hidden = false;
             TitleBar.Location = new System.Drawing.Point(0, 0);
             TitleBar.MinimizeButton = true;
             TitleBar.Name = "TitleBar";
@@ -1127,10 +1204,38 @@ namespace CodeRedLauncher
             // 
             // TrayIcon
             // 
+            TrayIcon.ContextMenuStrip = TrayContextMenu;
             TrayIcon.Icon = (System.Drawing.Icon)resources.GetObject("TrayIcon.Icon");
             TrayIcon.Text = "CodeRed Launcher";
             TrayIcon.Visible = true;
-            TrayIcon.Click += TrayIcon_Click;
+            TrayIcon.MouseUp += TrayIcon_MouseUp;
+            // 
+            // TrayContextMenu
+            // 
+            TrayContextMenu.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { ShowContextMenu, HideContextMenu, ExitContextMenu });
+            TrayContextMenu.Name = "TrayContextMenu";
+            TrayContextMenu.Size = new System.Drawing.Size(104, 70);
+            // 
+            // ShowContextMenu
+            // 
+            ShowContextMenu.Name = "ShowContextMenu";
+            ShowContextMenu.Size = new System.Drawing.Size(103, 22);
+            ShowContextMenu.Text = "Show";
+            ShowContextMenu.Click += ShowContextMenu_Click;
+            // 
+            // HideContextMenu
+            // 
+            HideContextMenu.Name = "HideContextMenu";
+            HideContextMenu.Size = new System.Drawing.Size(103, 22);
+            HideContextMenu.Text = "Hide";
+            HideContextMenu.Click += HideContextMenu_Click;
+            // 
+            // ExitContextMenu
+            // 
+            ExitContextMenu.Name = "ExitContextMenu";
+            ExitContextMenu.Size = new System.Drawing.Size(103, 22);
+            ExitContextMenu.Text = "Exit";
+            ExitContextMenu.Click += ExitContextMenu_Click;
             // 
             // UpdateTmr
             // 
@@ -1168,6 +1273,7 @@ namespace CodeRedLauncher
             ((System.ComponentModel.ISupportInitialize)SettingsArtTRImg).EndInit();
             BackgroundPnl.ResumeLayout(false);
             TabPnl.ResumeLayout(false);
+            TrayContextMenu.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -1235,5 +1341,11 @@ namespace CodeRedLauncher
         private Controls.CRCheckbox AutoInstallBx;
         private Controls.CRPathPopup PathPopup;
         private Controls.CRVersionStatus VersionCtrl;
+        private Controls.CRAboutInfo SourceInfoCtrl;
+        private System.Windows.Forms.Label CheckUpdatesLbl;
+        private System.Windows.Forms.ContextMenuStrip TrayContextMenu;
+        private System.Windows.Forms.ToolStripMenuItem ShowContextMenu;
+        private System.Windows.Forms.ToolStripMenuItem HideContextMenu;
+        private System.Windows.Forms.ToolStripMenuItem ExitContextMenu;
     }
 }

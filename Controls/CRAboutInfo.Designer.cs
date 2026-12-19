@@ -36,18 +36,17 @@
             // 
             // DescriptionLbl
             // 
-            DescriptionLbl.Anchor = System.Windows.Forms.AnchorStyles.Right;
+            DescriptionLbl.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             DescriptionLbl.BackColor = System.Drawing.Color.Transparent;
             DescriptionLbl.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             DescriptionLbl.ForeColor = System.Drawing.Color.FromArgb(194, 194, 198);
-            DescriptionLbl.Location = new System.Drawing.Point(166, 1);
+            DescriptionLbl.Location = new System.Drawing.Point(180, 0);
             DescriptionLbl.Name = "DescriptionLbl";
-            DescriptionLbl.Size = new System.Drawing.Size(269, 32);
+            DescriptionLbl.Size = new System.Drawing.Size(255, 35);
             DescriptionLbl.TabIndex = 25;
             DescriptionLbl.Text = "Description";
             DescriptionLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             DescriptionLbl.Click += DescriptionLbl_Click;
-            DescriptionLbl.DoubleClick += DescriptionLbl_DoubleClick;
             // 
             // IconImg
             // 
@@ -62,13 +61,13 @@
             // 
             // TitleLbl
             // 
-            TitleLbl.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom;
+            TitleLbl.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
             TitleLbl.BackColor = System.Drawing.Color.Transparent;
             TitleLbl.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
             TitleLbl.ForeColor = System.Drawing.Color.FromArgb(242, 242, 242);
-            TitleLbl.Location = new System.Drawing.Point(40, 0);
+            TitleLbl.Location = new System.Drawing.Point(45, 0);
             TitleLbl.Name = "TitleLbl";
-            TitleLbl.Size = new System.Drawing.Size(120, 35);
+            TitleLbl.Size = new System.Drawing.Size(125, 35);
             TitleLbl.TabIndex = 23;
             TitleLbl.Text = "Title";
             TitleLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;

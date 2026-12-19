@@ -10,7 +10,7 @@ namespace CodeRedLauncher
     }
 
     // Stores and manages all user modifiable settings in the launcher, as well as saving them offline.
-    public static class UserConfig
+    public static class UserSettings
     {
         private static bool m_initialized = false;
         private static Architecture.Path m_storageFile = new Architecture.Path();
@@ -38,19 +38,11 @@ namespace CodeRedLauncher
             SaveChanges
         );
 
-        public static PublicSetting PreventInjection_Version = new PublicSetting(
+        public static PublicSetting PreventInject_Version = new PublicSetting(
             "True",
-            "PreventInjection_Version",
-            "Prevent injection when out of date.",
+            "PreventInject_Version",
+            "Prevent injection the module when out of date.",
             "Prevents injecting out of date modules into unsupported Rocket League versions.",
-            SaveChanges
-        );
-
-        public static PublicSetting PreventInjection_EAC = new PublicSetting(
-            "False",
-            "PreventInjection_EAC",
-            "Prevent injection if easy anti-cheat is detected.",
-            "Prevents injecting the module into the game if easy anti-cheat is added to avoid possible bans.",
             SaveChanges
         );
 
@@ -110,6 +102,15 @@ namespace CodeRedLauncher
             SaveChanges
         );
 
+        // Hidden debug setting.
+        public static PublicSetting DisableNews = new PublicSetting(
+            "False",
+            "DisableNews",
+            "Disable news requests.",
+            "Disable the news tab and news web-requests entirely.",
+            SaveChanges
+        );
+
         public static Architecture.Range32 InjectionTimeoutRange = new Architecture.Range32(2500, 300000); // 2.5 seconds to 5 minutes.
 
         private static bool ParseConfigFile()
@@ -126,8 +127,7 @@ namespace CodeRedLauncher
                         {
                             if (line.Contains(AutoCheckUpdates.Name)) { AutoCheckUpdates.SetValue(line.Contains("True") ? "True" : "False"); continue; }
                             if (line.Contains(AutoInstallUpdates.Name)) { AutoInstallUpdates.SetValue(line.Contains("True") ? "True" : "False"); continue; }
-                            if (line.Contains(PreventInjection_Version.Name)) { PreventInjection_Version.SetValue(line.Contains("True") ? "True" : "False"); continue; }
-                            if (line.Contains(PreventInjection_EAC.Name)) { PreventInjection_EAC.SetValue(line.Contains("True") ? "True" : "False"); continue; }
+                            if (line.Contains(PreventInject_Version.Name)) { PreventInject_Version.SetValue(line.Contains("True") ? "True" : "False"); continue; }
                             if (line.Contains(RunOnStartup.Name)) { RunOnStartup.SetValue(line.Contains("True") ? "True" : "False"); continue; }
                             if (line.Contains(MinimizeOnStartup.Name)) { MinimizeOnStartup.SetValue(line.Contains("True") ? "True" : "False"); continue; }
                             if (line.Contains(HideWhenMinimized.Name)) { HideWhenMinimized.SetValue(line.Contains("True") ? "True" : "False"); continue; }
@@ -141,6 +141,7 @@ namespace CodeRedLauncher
 
                             if (line.Contains(InjectionTimeout.Name)) { InjectionTimeout.SetValue(line.Substring((InjectionTimeout.Name.Length + 1), (line.Length - (InjectionTimeout.Name.Length + 1)))); continue; }
                             if (line.Contains(LightMode.Name)) { LightMode.SetValue(line.Contains("True") ? "True" : "False"); continue; }
+                            if (line.Contains(DisableNews.Name)) { DisableNews.SetValue(line.Contains("True") ? "True" : "False"); continue; }
                         }
                         catch
                         {
@@ -203,8 +204,7 @@ namespace CodeRedLauncher
             m_storageFile = (LocalStorage.GetModulePath() / "Settings" / "Launcher.cr");
             AutoCheckUpdates.ResetToDefault();
             AutoInstallUpdates.ResetToDefault();
-            PreventInjection_Version.ResetToDefault();
-            PreventInjection_EAC.ResetToDefault();
+            PreventInject_Version.ResetToDefault();
             RunOnStartup.ResetToDefault();
             MinimizeOnStartup.ResetToDefault();
             HideWhenMinimized.ResetToDefault();
@@ -212,6 +212,7 @@ namespace CodeRedLauncher
             InjectionType.ResetToDefault();
             InjectionTimeout.ResetToDefault();
             LightMode.ResetToDefault();
+            DisableNews.ResetToDefault();
 
             if (bSaveChanges)
             {
@@ -239,15 +240,15 @@ namespace CodeRedLauncher
                 string fileContents = "";
                 fileContents += (AutoCheckUpdates.Name + " " + AutoCheckUpdates.GetStringValue() + Environment.NewLine);
                 fileContents += (AutoInstallUpdates.Name + " " + AutoInstallUpdates.GetStringValue() + Environment.NewLine);
-                fileContents += (PreventInjection_Version.Name + " " + PreventInjection_Version.GetStringValue() + Environment.NewLine);
-                fileContents += (PreventInjection_EAC.Name + " " + PreventInjection_EAC.GetStringValue() + Environment.NewLine);
+                fileContents += (PreventInject_Version.Name + " " + PreventInject_Version.GetStringValue() + Environment.NewLine);
                 fileContents += (RunOnStartup.Name + " " + RunOnStartup.GetStringValue() + Environment.NewLine);
                 fileContents += (MinimizeOnStartup.Name + " " + MinimizeOnStartup.GetStringValue() + Environment.NewLine);
                 fileContents += (HideWhenMinimized.Name + " " + HideWhenMinimized.GetStringValue() + Environment.NewLine);
                 fileContents += (InjectAllInstances.Name + " " + InjectAllInstances.GetStringValue() + Environment.NewLine);
                 fileContents += (InjectionType.Name + " " + InjectionType.GetStringValue() + Environment.NewLine);
                 fileContents += (InjectionTimeout.Name + " " + InjectionTimeout.GetStringValue() + Environment.NewLine);
-                fileContents += (LightMode.Name + " " + LightMode.GetStringValue());
+                fileContents += (LightMode.Name + " " + LightMode.GetStringValue() + Environment.NewLine);
+                fileContents += (DisableNews.Name + " " + DisableNews.GetStringValue());
 
                 using (StreamWriter stream = new StreamWriter(m_storageFile.GetPath(), false))
                 {
@@ -282,16 +283,10 @@ namespace CodeRedLauncher
             return AutoInstallUpdates.GetBoolValue(true);
         }
 
-        private static bool ShouldPreventVersionInjection() // Removed, as of now the user can't inject if they wanted to for safety reasons. I will add this back eventually.
+        public static bool ShouldPreventVersionInject()
         {
-            if (CheckInitialized()) { return PreventInjection_Version.GetBoolValue(); }
-            return PreventInjection_Version.GetBoolValue(true);
-        }
-
-        public static bool ShouldPreventEACInjection()
-        {
-            if (CheckInitialized()) { return PreventInjection_EAC.GetBoolValue(); }
-            return PreventInjection_EAC.GetBoolValue(true);
+            if (CheckInitialized()) { return PreventInject_Version.GetBoolValue(); }
+            return PreventInject_Version.GetBoolValue(true);
         }
 
         public static bool ShouldRunOnStartup()
@@ -334,6 +329,12 @@ namespace CodeRedLauncher
         {
             if (CheckInitialized()) { return LightMode.GetBoolValue(); }
             return LightMode.GetBoolValue(true);
+        }
+
+        public static bool IsNewsDisabled()
+        {
+            if (CheckInitialized()) { return DisableNews.GetBoolValue(); }
+            return DisableNews.GetBoolValue(true);
         }
     }
 }

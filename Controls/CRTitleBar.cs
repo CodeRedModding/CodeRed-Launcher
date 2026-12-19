@@ -11,6 +11,7 @@ namespace CodeRedLauncher.Controls
         private Form m_boundForm = null;
         private Point m_mousePoint = new Point(0, 0);
         bool m_minimizeButton = true;
+        private bool m_hidden = false;
 
         public bool IsDarkMode()
         {
@@ -70,6 +71,24 @@ namespace CodeRedLauncher.Controls
             {
                 m_minimizeButton = value;
                 MinimizeBtn.Visible = value;
+                OnThemeUpdated();
+            }
+        }
+
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
+        public bool Hidden
+        {
+            get
+            {
+                return m_hidden;
+            }
+            set
+            {
+                m_hidden = value;
+                this.Visible = !value;
+                TitleLbl.Visible = !value;
+                MinimizeBtn.Visible = !value;
+                ExitBtn.Visible = !value;
                 OnThemeUpdated();
             }
         }

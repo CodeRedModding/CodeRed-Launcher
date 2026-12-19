@@ -24,6 +24,7 @@ namespace CodeRedLauncher.Controls
         private IconStore m_titleIcons = new IconStore();
         private IconStore m_descIcons = new IconStore();
         private IconStore m_warningIcons = new IconStore();
+        private bool m_hidden = false;
 
         public bool IsDarkMode()
         {
@@ -218,6 +219,25 @@ namespace CodeRedLauncher.Controls
             }
         }
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
+        public bool Hidden
+        {
+            get
+            {
+                return m_hidden;
+            }
+            set
+            {
+                m_hidden = value;
+                this.Visible = !value;
+                TitleImg.Visible = !value;
+                TitleLbl.Visible = !value;
+                DescriptionImg.Visible = !value;
+                DescriptionLbl.Visible = !value;
+                OnThemeUpdated();
+            }
+        }
+
         public CRProcessStatus()
         {
             InitializeComponent();
@@ -252,25 +272,22 @@ namespace CodeRedLauncher.Controls
 
         public void FormatView()
         {
-            bool antiCheated = LocalStorage.DetectedAntiCheat();
-            bool shouldPrevent = (antiCheated && UserConfig.ShouldPreventEACInjection());
-
             switch (View)
             {
                 case ProcessViews.Idle:
                     TitleLbl.Text = "Rocket League Is Not Running";
-                    DescriptionLbl.Text = (shouldPrevent ? "Preventing injection for your own safety!" : "Waiting for Rocket League to launch.");
+                    DescriptionLbl.Text = "Waiting for Rocket League to launch.";
                     break;
                 case ProcessViews.Running:
                     TitleLbl.Text = "Rocket League Is Running";
                     break;
                 case ProcessViews.Injecting:
                     TitleLbl.Text = "Rocket League Is Running";
-                    DescriptionLbl.Text = (shouldPrevent ? "Preventing injection for your own safety!" : "Process found, attempting to inject module...");
+                    DescriptionLbl.Text = "Process found, attempting to inject module...";
                     break;
                 case ProcessViews.Manual:
                     TitleLbl.Text = "Rocket League Is Running";
-                    DescriptionLbl.Text = (shouldPrevent ? "Preventing injection for your own safety!" : "Process found, waiting for user to inject!");
+                    DescriptionLbl.Text = "Process found, waiting for user to inject!";
                     break;
                 case ProcessViews.Outdated:
                     TitleLbl.Text = "Rocket League Is Running";

@@ -43,7 +43,7 @@
             // ThumbnailImg
             // 
             ThumbnailImg.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            ThumbnailImg.BackColor = System.Drawing.Color.FromArgb(30, 31, 34);
+            ThumbnailImg.BackColor = System.Drawing.Color.Transparent;
             ThumbnailImg.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             ThumbnailImg.Cursor = System.Windows.Forms.Cursors.Hand;
             ThumbnailImg.Location = new System.Drawing.Point(35, 35);

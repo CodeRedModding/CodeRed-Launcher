@@ -15,7 +15,7 @@ namespace CodeRedLauncher
         private static TimeSpan m_fileTimeout = TimeSpan.FromMinutes(15);
         private static TimeSpan m_imageTimeout = TimeSpan.FromMinutes(5);
         private static TimeSpan m_pageTimeout = TimeSpan.FromMinutes(2.5f);
-        private static string m_userAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 Edg/135.0.0.0";
+        private static string m_userAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36";
         private static Int32 m_pageExpiration = 60; // Minimum time in seconds to keep for downloading pages, GitHub now has a limit of one request per minute.
         private static Dictionary<string, WebCache> m_pageCache = new Dictionary<string, WebCache>(); // Only used for downloading raw page text, not images or files.
 
@@ -235,8 +235,15 @@ namespace CodeRedLauncher
     // Dowwnloads and stores values from the remote config.
     public static class RemoteStorage
     {
+        private static string m_launcherUrlGH = "https://raw.githubusercontent.com/CodeRedModding/CodeRed-Retrievers/main/Public/Launcher.cr";
+        private static string m_launcherUrlCB = "https://codeberg.org/CodeRedModding/CodeRed-Endpoint/raw/branch/main/Public/Launcher.cr";
+        private static readonly string m_newsUrlGH = "https://raw.githubusercontent.com/CodeRedModding/CodeRed-Retrievers/main/Public/News.cr";
+        private static readonly string m_newsUrlCB = "https://codeberg.org/CodeRedModding/CodeRed-Endpoint/raw/branch/main/Public/News.cr";
+        private static readonly string m_newsThumbnailGH = "https://raw.githubusercontent.com/CodeRedModding/CodeRed-Retrievers/refs/heads/main/Assets/News/default.jpg";
+        private static readonly string m_newsThumbnailCB = "https://codeberg.org/CodeRedModding/CodeRed-Endpoint/raw/branch/main/Assets/News/default.jpg";
+        private static readonly string m_sourceGH = "https://github.com/CodeRedModding";
+        private static readonly string m_sourceCB = "https://codeberg.org/CodeRedModding/";
         private static bool m_initialized = false;
-        private static string m_remoteUrl = "https://raw.githubusercontent.com/CodeRedModding/CodeRed-Retrievers/main/Public/Launcher.cr";
 
         private static List<InternalSetting> m_remoteSettings = new List<InternalSetting>()
         {
@@ -250,7 +257,6 @@ namespace CodeRedLauncher
             new InternalSetting(null, "ModuleUrl"),
             new InternalSetting("https://discord.com/", "DiscordUrl"),
             new InternalSetting("https://ko-fi.com/", "KofiUrl"),
-            new InternalSetting(null, "NewsUrl"),
             new InternalSetting(null, "LauncherAlt"),
             new InternalSetting("No changelog provided for the most recent update.", "LauncherChangelog"),
             new InternalSetting("No changelog provided for the most recent update.", "ModuleChangelog"),
@@ -273,9 +279,9 @@ namespace CodeRedLauncher
 
         private static async Task<bool> DownloadRemote()
         {
-            if (!m_initialized && (await Downloaders.WebsiteOnline(GetRemoteURL())))
+            if (!m_initialized && await Downloaders.WebsiteOnline(GetEndpointUrl()))
             {
-                string pageBody = await Downloaders.DownloadPage(GetRemoteURL());
+                string pageBody = await Downloaders.DownloadPage(GetEndpointUrl());
 
                 if (!string.IsNullOrEmpty(pageBody))
                 {
@@ -290,7 +296,7 @@ namespace CodeRedLauncher
 
                             if ((m_remoteSettings[i].Name == "LauncherAlt") && (m_remoteSettings[i].GetStringValue() != "null"))
                             {
-                                m_remoteUrl = m_remoteSettings[i].GetStringValue();
+                                OverrideLauncherUrl(m_remoteSettings[i].GetStringValue());
                             }
                         }
                     }
@@ -321,9 +327,39 @@ namespace CodeRedLauncher
             return m_initialized;
         }
 
-        public static string GetRemoteURL()
+        public static string GetEndpointUrl()
         {
-            return m_remoteUrl;
+            return ((Assembly.GetBuildSource() == Assembly.BuildSources.GitHub) ? m_launcherUrlGH : m_launcherUrlCB);
+        }
+
+        public static string GetNewsUrl()
+        {
+            return ((Assembly.GetBuildSource() == Assembly.BuildSources.GitHub) ? m_newsUrlGH : m_newsUrlCB);
+        }
+
+        public static string GetNewsThumbnailUrl()
+        {
+            return ((Assembly.GetBuildSource() == Assembly.BuildSources.GitHub) ? m_newsThumbnailGH : m_newsThumbnailCB);
+        }
+
+        public static string GetSourceUrl()
+        {
+            return ((Assembly.GetBuildSource() == Assembly.BuildSources.GitHub) ? m_sourceGH : m_sourceCB);
+        }
+
+        private static void OverrideLauncherUrl(string newUrl)
+        {
+            if (!string.IsNullOrEmpty(newUrl) && (newUrl != "null"))
+            {
+                if (Assembly.GetBuildSource() == Assembly.BuildSources.GitHub)
+                {
+                    m_launcherUrlGH = newUrl;
+                }
+                else
+                {
+                    m_launcherUrlCB = newUrl;
+                }
+            }
         }
 
         public static async Task<string> GetPsyonixVersion()
@@ -340,7 +376,7 @@ namespace CodeRedLauncher
 
             if (await CheckInitialized())
             {
-                string psyonixVersion = GetStoredSetting("PsyonixVersion").GetStringValue();
+                string psyonixVersion = await GetPsyonixVersion();
                 string dateString = psyonixVersion.Substring(0, psyonixVersion.IndexOf("."));
 
                 if (UInt32.TryParse(dateString, out dateNumber))
@@ -404,12 +440,6 @@ namespace CodeRedLauncher
         {
             if (await CheckInitialized()) { return GetStoredSetting("KofiUrl").GetStringValue(); }
             return GetStoredSetting("KofiUrl").GetStringValue(true);
-        }
-
-        public static async Task<string> GetNewsUrl()
-        {
-            if (await CheckInitialized()) { return GetStoredSetting("NewsUrl").GetStringValue(); }
-            return GetStoredSetting("NewsUrl").GetStringValue(true);
         }
 
         public static async Task<string> GetLauncherChangelog()

@@ -1,6 +1,6 @@
 ﻿using CodeRedLauncher.Controls;
+using System;
 using System.Collections.Generic;
-using System.Drawing;
 using System.Windows.Forms;
 
 namespace CodeRedLauncher
@@ -21,7 +21,7 @@ namespace CodeRedLauncher
         private static ControlTheme m_theme = ControlTheme.Dark;
         private static TabIds m_activeTab = TabIds.None;
         private static TabControl m_tabControl = null;
-        private static Dictionary<TabIds, Pair<CRTab, TabPage>> m_boundTabs = new Dictionary<TabIds, Pair<CRTab, TabPage>>();
+        private static Dictionary<TabIds, Tuple<CRTab, TabPage>> m_boundTabs = new Dictionary<TabIds, Tuple<CRTab, TabPage>>();
 
         public static bool IsDarkMode()
         {
@@ -48,7 +48,12 @@ namespace CodeRedLauncher
 
         public static void BindTab(TabIds tabId, CRTab tab, TabPage page)
         {
-            m_boundTabs[tabId] = new Pair<CRTab, TabPage>(tab, page);
+            m_boundTabs[tabId] = new Tuple<CRTab, TabPage>(tab, page);
+        }
+
+        public static TabIds GetActiveTab()
+        {
+            return m_activeTab;
         }
 
         public static void SelectTab(TabIds tabId)
@@ -57,8 +62,8 @@ namespace CodeRedLauncher
             {
                 DeselectAllTabs();
                 m_activeTab = tabId;
-                m_boundTabs[tabId].First.TabActive = true;
-                m_tabControl.SelectedTab = m_boundTabs[tabId].Second;
+                m_boundTabs[tabId].Item1.TabActive = true;
+                m_tabControl.SelectedTab = m_boundTabs[tabId].Item2;
             }
         }
 
@@ -68,9 +73,9 @@ namespace CodeRedLauncher
             {
                 foreach (var tab in m_boundTabs)
                 {
-                    if (tab.Value.First != null)
+                    if (tab.Value.Item1 != null)
                     {
-                        tab.Value.First.TabActive = false;
+                        tab.Value.Item1.TabActive = false;
                     }
                 }
 
@@ -82,14 +87,14 @@ namespace CodeRedLauncher
         {
             foreach (var tab in m_boundTabs)
             {
-                if (tab.Value.First != null)
+                if (tab.Value.Item1 != null)
                 {
-                    tab.Value.First.Theme = Theme;
+                    tab.Value.Item1.Theme = Theme;
                 }
 
-                if (tab.Value.Second != null)
+                if (tab.Value.Item2 != null)
                 {
-                    tab.Value.Second.BackColor = (IsDarkMode() ? GPalette.Black : GPalette.GreyWhite);
+                    tab.Value.Item2.BackColor = (IsDarkMode() ? GPalette.Black : GPalette.GreyWhite);
                 }
             }
         }

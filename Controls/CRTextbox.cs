@@ -8,6 +8,7 @@ namespace CodeRedLauncher.Controls
     public partial class CRTextbox : UserControl
     {
         private ControlTheme m_theme = ControlTheme.Dark;
+        private bool m_hidden = false;
 
         public bool IsDarkMode()
         {
@@ -80,6 +81,23 @@ namespace CodeRedLauncher.Controls
             set
             {
                 InputBx.ReadOnly = value;
+                OnThemeUpdated();
+            }
+        }
+
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
+        public bool Hidden
+        {
+            get
+            {
+                return m_hidden;
+            }
+            set
+            {
+                m_hidden = value;
+                this.Visible = !value;
+                BackgroundPnl.Visible = !value;
+                InputBx.Visible = !value;
                 OnThemeUpdated();
             }
         }

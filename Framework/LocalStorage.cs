@@ -26,7 +26,6 @@ namespace CodeRedLauncher
     // Stores local values and paths from the users system.
     public static class LocalStorage
     {
-        private static bool m_antiCheatDetected = false;
         private static bool m_localVersionValid = false;
         private static bool m_psyVersionValid = false;
         private static bool m_initialized = false;
@@ -42,7 +41,6 @@ namespace CodeRedLauncher
         private static PrivateSetting m_psyonixVersion = new PrivateSetting("000000.000000.000000");
         private static PrivateSetting m_psyBuildVersion = new PrivateSetting("0");
         private static PrivateSetting m_moduleVersion = new PrivateSetting("0.0.0");
-        private static List<string> m_antiCheatKeywords = new List<string>() { "EasyAntiCheat", "start_protected_game", "RocketLeague_EAC", "EAC" };
 
         public static void Invalidate(bool bForceReset = false)
         {
@@ -146,6 +144,15 @@ namespace CodeRedLauncher
                                 else
                                 {
                                     m_currentPlatform.SetValue(PlatformTypes.Unknown.ToString());
+                                }
+                            }
+                            else
+                            {
+                                Match commandMatch = Regex.Match(logContents, "Log: Command line: (.*)\r", RegexOptions.IgnoreCase | RegexOptions.RightToLeft);
+
+                                if (commandMatch.Groups[1].Success && commandMatch.Groups[1].Value.Contains("epicgames"))
+                                {
+                                    m_currentPlatform.SetValue(PlatformTypes.Epic.ToString());
                                 }
                             }
                         }
@@ -273,40 +280,7 @@ namespace CodeRedLauncher
                 foundAtLeastOnePath = true;
             }
 
-            if (m_epicFolder.IsNull())
-            {
-                try
-                {
-                    // This appears to be broken at the moment, if anyone has any ideas on how to get the install path on the EGS please let me know.
-
-                    RegistryKey epicKey = Registry.LocalMachine.OpenSubKey("SOFTWARE\\WOW6432Node\\EpicGames\\Unreal Engine");
-
-                    if (epicKey != null)
-                    {
-                        Object epicObj = epicKey.GetValue("INSTALLDIR");
-
-                        if (epicObj != null)
-                        {
-                            Architecture.Path epicFolder = (new Architecture.Path(epicObj.ToString()) / "rocketleague" / "Binaries" / "Win64");
-
-                            if (epicFolder.Exists())
-                            {
-                                m_epicFolder.SetValue(epicFolder);
-                                foundAtLeastOnePath = true;
-                            }
-                            else
-                            {
-                                m_epicFolder.SetValue("");
-                            }
-                        }
-                    }
-                }
-                catch (Exception ex)
-                {
-                    Logger.Write("(ParseRegistryKeys) Epic folder exception: " + ex.Message, LogLevel.Warning);
-                }
-            }
-            else
+            if (!m_epicFolder.IsNull())
             {
                 foundAtLeastOnePath = true;
             }
@@ -339,7 +313,6 @@ namespace CodeRedLauncher
                         return false;
                     }
 
-                    DetectedAntiCheat();
                     m_initialized = true;
                     m_directoryStatus = DirectoryStatus.FoldersFound;
                 }
@@ -372,76 +345,6 @@ namespace CodeRedLauncher
             }
 
             return regkeyValid;
-        }
-
-        public static bool DetectedAntiCheat()
-        {
-            if (!m_antiCheatDetected)
-            {
-                if (!m_steamFolder.IsNull())
-                {
-                    Logger.Write("(DetectedAntiCheat) Checking steam paths for easy anti-cheat...");
-
-                    if (FoundCheatFiles(m_steamFolder.GetStringValue()))
-                    {
-                        Logger.Write("(DetectedAntiCheat) Found for steam!");
-                        m_antiCheatDetected = true;
-                    }
-                    else
-                    {
-                        Logger.Write("(DetectedAntiCheat) Nothing found for steam!");
-                    }
-                }
-
-                if (!m_antiCheatDetected && !m_epicFolder.IsNull())
-                {
-                    Logger.Write("(DetectedAntiCheat) Checking epic paths for easy anti-cheat...");
-
-                    if (FoundCheatFiles(m_steamFolder.GetStringValue()))
-                    {
-                        Logger.Write("(DetectedAntiCheat) Found for epic!");
-                        m_antiCheatDetected = true;
-                    }
-                    else
-                    {
-                        Logger.Write("(DetectedAntiCheat) Nothing found for epic!");
-                    }
-                }
-            }
-
-            return m_antiCheatDetected;
-        }
-
-        private static bool FoundCheatFiles(string directory)
-        {
-            if (!string.IsNullOrEmpty(directory))
-            {
-                try
-                {
-                    string[] fileEntries = Directory.GetFileSystemEntries(directory, "*", SearchOption.AllDirectories);
-
-                    foreach (string entry in fileEntries)
-                    {
-                        if (!string.IsNullOrEmpty(entry))
-                        {
-                            foreach (string keyword in m_antiCheatKeywords)
-                            {
-                                if (entry.ToLower().Contains(keyword.ToLower()))
-                                {
-                                    Logger.Write("(FoundCheatFiles) Found: " + entry);
-                                    return true;
-                                }
-                            }
-                        }
-                    }
-                }
-                catch (Exception ex)
-                {
-                    Logger.Write("(FoundCheatFiles) Exception: " + ex.Message, LogLevel.Error);
-                }
-            }
-
-            return false;
         }
 
         public static Architecture.Path GetGamesPath()

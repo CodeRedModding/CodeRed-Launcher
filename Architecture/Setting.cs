@@ -22,7 +22,10 @@ namespace CodeRedLauncher
             DefaultValue = defaultValue;
         }
 
-        public bool IsNull() { return string.IsNullOrEmpty(CurrentValue); }
+        public bool IsNull()
+        {
+            return string.IsNullOrEmpty(CurrentValue);
+        }
     }
 
     public class PublicSetting : SettingBase
@@ -38,22 +41,63 @@ namespace CodeRedLauncher
             SaveCallback = saveCallback;
         }
 
-        public PublicSetting Save() { SaveCallback?.Invoke(); return this; }
-        public PublicSetting ResetToDefault() { CurrentValue = DefaultValue; return this; }
+        public PublicSetting Save()
+        {
+            SaveCallback?.Invoke(); return this;
+        }
+
+        public PublicSetting ResetToDefault()
+        {
+            CurrentValue = DefaultValue; return this;
+        }
 
         // Functions that modify the current settings value by calling "ToString" automatically depending on their type.
-        public PublicSetting SetValue(string newValue) { Value = newValue; return this; }
-        public PublicSetting SetValue(bool newValue) { return SetValue(newValue.ToString()); }
-        public PublicSetting SetValue(Int32 newValue) { return SetValue(newValue.ToString()); }
-        public PublicSetting SetValue(Int64 newValue) { return SetValue(newValue.ToString()); }
-        public PublicSetting SetValue(float newValue) { return SetValue(newValue.ToString()); }
-        public PublicSetting SetValue(decimal newValue) { return SetValue(newValue.ToString()); }
-        public PublicSetting SetValue(double newValue) { return SetValue(newValue.ToString()); }
-        public PublicSetting SetValue(Architecture.Path newValue) { return SetValue(newValue.GetPath()); }
+        public PublicSetting SetValue(string newValue)
+        {
+            Value = newValue; return this;
+        }
+
+        public PublicSetting SetValue(bool newValue)
+        {
+            return SetValue(newValue.ToString());
+        }
+
+        public PublicSetting SetValue(Int32 newValue)
+        {
+            return SetValue(newValue.ToString());
+        }
+
+        public PublicSetting SetValue(Int64 newValue)
+        {
+            return SetValue(newValue.ToString());
+        }
+
+        public PublicSetting SetValue(float newValue)
+        {
+            return SetValue(newValue.ToString());
+        }
+
+        public PublicSetting SetValue(decimal newValue)
+        {
+            return SetValue(newValue.ToString());
+        }
+
+        public PublicSetting SetValue(double newValue)
+        {
+            return SetValue(newValue.ToString());
+        }
+
+        public PublicSetting SetValue(Architecture.Path newValue)
+        {
+            return SetValue(newValue.GetPath());
+        }
 
         // Return functions that automatically parse value types from the current settings value.
 
-        public string GetStringValue(bool bDefault = false) { return (bDefault ? DefaultValue : Value); }
+        public string GetStringValue(bool bDefault = false)
+        {
+            return (bDefault ? DefaultValue : Value);
+        }
 
         public bool GetBoolValue(bool bDefault = false)
         {

@@ -235,7 +235,7 @@ namespace CodeRedLauncher
                             Logger.Write("(InstallModule) Done!");
                             result.Succeeded = true;
                             m_moduleOutdated = false;
-                            UserConfig.SaveChanges();
+                            UserSettings.SaveChanges();
                         }
                     }
                     else
@@ -404,7 +404,7 @@ namespace CodeRedLauncher
             m_updateCtrl = updateCtrl;
             Result result = new Result();
 
-            if (!UserConfig.OfflineMode.GetBoolValue())
+            if (!UserSettings.OfflineMode.GetBoolValue())
             {
                 if (m_moduleOutdated)
                 {

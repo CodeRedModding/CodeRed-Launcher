@@ -10,6 +10,7 @@ namespace CodeRedLauncher.Controls
         private IconStore m_icons = new IconStore();
         private bool m_enabled = true;
         private bool m_active = false;
+        private bool m_hidden = false;
 
         public bool IsDarkMode()
         {
@@ -110,6 +111,23 @@ namespace CodeRedLauncher.Controls
             set
             {
                 m_active = value;
+                OnThemeUpdated();
+            }
+        }
+
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
+        public bool Hidden
+        {
+            get
+            {
+                return m_hidden;
+            }
+            set
+            {
+                m_hidden = value;
+                this.Visible = !value;
+                ActiveImg.Visible = !value;
+                TabImg.Visible = !value;
                 OnThemeUpdated();
             }
         }

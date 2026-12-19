@@ -48,12 +48,12 @@
             // 
             // TextLbl
             // 
-            TextLbl.Anchor = System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            TextLbl.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             TextLbl.BackColor = System.Drawing.Color.Transparent;
             TextLbl.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
-            TextLbl.Location = new System.Drawing.Point(68, 0);
+            TextLbl.Location = new System.Drawing.Point(70, 0);
             TextLbl.Name = "TextLbl";
-            TextLbl.Size = new System.Drawing.Size(252, 36);
+            TextLbl.Size = new System.Drawing.Size(250, 36);
             TextLbl.TabIndex = 7;
             TextLbl.Text = "Checkbox";
             TextLbl.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -65,7 +65,7 @@
             CheckImg.Anchor = System.Windows.Forms.AnchorStyles.Left;
             CheckImg.BackColor = System.Drawing.Color.Transparent;
             CheckImg.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            CheckImg.Location = new System.Drawing.Point(36, 6);
+            CheckImg.Location = new System.Drawing.Point(40, 6);
             CheckImg.Name = "CheckImg";
             CheckImg.Size = new System.Drawing.Size(24, 24);
             CheckImg.TabIndex = 8;

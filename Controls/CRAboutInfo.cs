@@ -12,6 +12,7 @@ namespace CodeRedLauncher.Controls
         const IconTheme m_lightIcon = IconTheme.Purple;
         private IconStore m_icons = new IconStore();
         private bool m_hyperlink = false;
+        private bool m_hidden = false;
 
         public bool IsDarkMode()
         {
@@ -131,6 +132,24 @@ namespace CodeRedLauncher.Controls
             }
         }
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
+        public bool Hidden
+        {
+            get
+            {
+                return m_hidden;
+            }
+            set
+            {
+                m_hidden = value;
+                this.Visible = !value;
+                IconImg.Visible = !value;
+                TitleLbl.Visible = !value;
+                DescriptionLbl.Visible = !value;
+                OnThemeUpdated();
+            }
+        }
+
         public CRAboutInfo()
         {
             InitializeComponent();
@@ -143,7 +162,7 @@ namespace CodeRedLauncher.Controls
 
             if (Hyperlink)
             {
-                DescriptionLbl.ForeColor = (IsDarkMode() ? GPalette.CodeRed : GPalette.CodePurple);
+                DescriptionLbl.ForeColor = (IsDarkMode() ? GPalette.CodeRed : GPalette.CodeMagenta);
                 DescriptionLbl.Cursor = Cursors.Hand;
             }
             else

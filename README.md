@@ -8,12 +8,11 @@ The CodeRed Launcher is used to inject CodeRed into Rocket League, view news abo
 
 **2.** Must have at least 4GB of vram and 8GB of system ram.
 
-**3.** Must have the [**.NET 10.0**](<https://dotnet.microsoft.com/en-us/download/dotnet/9.0>) runtime installed to use the launcher.
+**3.** Must have the [**.NET 10.0**](<https://dotnet.microsoft.com/en-us/download/dotnet/10.0>) runtime installed to use the launcher.
 
 ## 📦 Download
 
-### If this is your first time using CodeRed, you can [click this link](https://github.com/CodeRedModding/CodeRed-Launcher/releases/latest/download/CodeRedLauncher.zip) to download the latest version of the installer!
-#### Want to fully remove CodeRed from your system? [Click this link](https://github.com/CodeRedModding/CodeRed-Launcher/releases/latest/download/CodeRedUninstaller.zip) to download the uninstaller.
+### If this is your first time using CodeRed, you can head on over to [the releases page](https://codeberg.org/CodeRedModding/CodeRed-Launcher/releases) to download the latest launcher!
 
 ## 🗺️ Previews
 

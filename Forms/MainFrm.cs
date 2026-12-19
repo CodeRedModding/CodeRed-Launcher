@@ -31,44 +31,76 @@ namespace CodeRedLauncher
             }
         }
 
+        private void MainFrm_Show()
+        {
+            this.WindowState = FormWindowState.Normal;
+            this.Show();
+            this.Activate();
+        }
+
+        private void MainFrm_Exit()
+        {
+            this.TrayIcon.Visible = false;
+            Environment.Exit(0);
+        }
+
         private void TitleBar_OnMinimized(object sender, EventArgs eventArgs)
         {
-            if (UserConfig.ShouldHideWhenMinimized())
+            if (UserSettings.ShouldHideWhenMinimized())
             {
                 this.Hide();
             }
             else if (this.WindowState != FormWindowState.Minimized)
             {
                 this.Show();
-                this.WindowState = FormWindowState.Minimized;
+                this.WindowState = FormWindowState.Minimized; // Mimic the user clicking the minimize button instead of hiding to system tray.
             }
         }
 
         private void TitleBar_OnExit(object sender, EventArgs eventArgs)
         {
-            this.TrayIcon.Visible = false;
-            Environment.Exit(0);
+            MainFrm_Exit();
         }
 
-        private void TrayIcon_Click(object sender, EventArgs eventArgs)
+        private void TrayIcon_MouseUp(object sender, MouseEventArgs e)
         {
-            this.WindowState = FormWindowState.Normal;
-            this.Show();
+            if (e.Button == MouseButtons.Left)
+            {
+                MainFrm_Show();
+            }
+        }
+
+        private void ShowContextMenu_Click(object sender, EventArgs e)
+        {
+            MainFrm_Show();
+        }
+
+        private void HideContextMenu_Click(object sender, EventArgs e)
+        {
+            this.Hide();
+        }
+
+        private void ExitContextMenu_Click(object sender, EventArgs e)
+        {
+            MainFrm_Exit();
         }
 
         private void DashboardTabBtn_OnTabClick(object sender, EventArgs eventArgs)
         {
             TabManager.SelectTab(TabIds.Dashboard);
+            CheckUpdatesLbl.Visible = false;
         }
 
         private void NewsTabBtn_OnTabClick(object sender, EventArgs eventArgs)
         {
             TabManager.SelectTab(TabIds.News);
+            CheckUpdatesLbl.Visible = false;
         }
 
         private void SettingsTabBtn_OnTabClick(object sender, EventArgs eventArgs)
         {
             TabManager.SelectTab(TabIds.Settings);
+            CheckUpdatesLbl.Visible = false;
         }
 
         private void AboutTabBtn_OnTabClick(object sender, EventArgs eventArgs)
@@ -78,12 +110,12 @@ namespace CodeRedLauncher
 
         private void ExitTabBtn_OnTabClick(object sender, EventArgs eventArgs)
         {
-            Environment.Exit(0);
+            MainFrm_Exit();
         }
 
         private void ManualInjectBtn_OnButtonClick(object sender, EventArgs eventArgs)
         {
-            if (Updater.IsOutdated())
+            if (UserSettings.ShouldPreventVersionInject() && Updater.IsOutdated())
             {
                 Logger.Write("(ManualInjectBtn) Prevented injection, updater returned out of date!");
                 ProcessCtrl.View = ProcessViews.Outdated;
@@ -91,13 +123,7 @@ namespace CodeRedLauncher
                 return;
             }
 
-            if (LocalStorage.DetectedAntiCheat() && UserConfig.ShouldPreventEACInjection())
-            {
-                Logger.Write("(ManualInjectBtn) Prevented injection, easy anti-cheat detected!");
-                return;
-            }
-
-            if (!UserConfig.ShouldInjectAll())
+            if (!UserSettings.ShouldInjectAll())
             {
                 List<Process> processes = ProcessManager.GetFilteredProcesses(LibraryManager.Settings.ProcessName);
 
@@ -125,7 +151,7 @@ namespace CodeRedLauncher
 
         private void AutoCheckUpdatesBx_OnCheckChanged(object sender, EventArgs eventArgs)
         {
-            UserConfig.AutoCheckUpdates.SetValue(AutoCheckUpdatesBx.BoxChecked).Save();
+            UserSettings.AutoCheckUpdates.SetValue(AutoCheckUpdatesBx.BoxChecked).Save();
 
             if (AutoCheckUpdatesBx.BoxChecked)
             {
@@ -135,17 +161,17 @@ namespace CodeRedLauncher
 
         private void AutoInstallBx_OnCheckChanged(object sender, EventArgs eventArgs)
         {
-            UserConfig.AutoInstallUpdates.SetValue(AutoInstallBx.BoxChecked).Save();
+            UserSettings.AutoInstallUpdates.SetValue(AutoInstallBx.BoxChecked).Save();
         }
 
         private void PreventInjectionBx_OnCheckChanged(object sender, EventArgs eventArgs)
         {
-            UserConfig.PreventInjection_EAC.SetValue(PreventInjectionBx.BoxChecked).Save();
+            UserSettings.PreventInject_Version.SetValue(PreventInjectionBx.BoxChecked).Save();
         }
 
         private void RunOnStartupBx_OnCheckChanged(object sender, EventArgs eventArgs)
         {
-            UserConfig.RunOnStartup.SetValue(RunOnStartupBx.BoxChecked).Save();
+            UserSettings.RunOnStartup.SetValue(RunOnStartupBx.BoxChecked).Save();
             RegistryKey startKey = Registry.CurrentUser.OpenSubKey("SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run", true);
 
             if (startKey != null)
@@ -167,24 +193,24 @@ namespace CodeRedLauncher
 
         private void MinimizeOnStartupBx_OnCheckChanged(object sender, EventArgs eventArgs)
         {
-            UserConfig.MinimizeOnStartup.SetValue(MinimizeOnStartupBx.BoxChecked).Save();
+            UserSettings.MinimizeOnStartup.SetValue(MinimizeOnStartupBx.BoxChecked).Save();
         }
 
         private void HideWhenMinimizedBx_OnCheckChanged(object sender, EventArgs eventArgs)
         {
-            UserConfig.HideWhenMinimized.SetValue(HideWhenMinimizedBx.BoxChecked).Save();
+            UserSettings.HideWhenMinimized.SetValue(HideWhenMinimizedBx.BoxChecked).Save();
         }
 
         private void InjectAllInstancesBx_OnCheckChanged(object sender, EventArgs eventArgs)
         {
-            UserConfig.InjectAllInstances.SetValue(InjectAllInstancesBx.BoxChecked).Save();
+            UserSettings.InjectAllInstances.SetValue(InjectAllInstancesBx.BoxChecked).Save();
         }
 
         private void ManualInjectBx_OnCheckChanged(object sender, EventArgs eventArgs)
         {
             if (ManualInjectBx.BoxChecked)
             {
-                UserConfig.InjectionType.SetValue(InjectionTypes.Manual.ToString()).Save();
+                UserSettings.InjectionType.SetValue(InjectionTypes.Manual.ToString()).Save();
 
                 if (LibraryManager.AnyProcessRunning())
                 {
@@ -196,21 +222,21 @@ namespace CodeRedLauncher
             }
             else
             {
-                UserConfig.InjectionType.SetValue(InjectionTypes.Timeout.ToString()).Save();
+                UserSettings.InjectionType.SetValue(InjectionTypes.Timeout.ToString()).Save();
             }
         }
 
         private void LightModeBx_OnCheckChanged(object sender, EventArgs eventArgs)
         {
-            UserConfig.LightMode.SetValue(LightModeBx.BoxChecked).Save();
+            UserSettings.LightMode.SetValue(LightModeBx.BoxChecked).Save();
             UpdateTheme();
         }
 
         private void InjectionTimeoutBx_OnValueChanged(object sender, EventArgs eventArgs)
         {
-            if (UserConfig.InjectionTimeoutRange.IsInRange(InjectionTimeoutBx.Value))
+            if (UserSettings.InjectionTimeoutRange.IsInRange(InjectionTimeoutBx.Value))
             {
-                UserConfig.InjectionTimeout.SetValue(InjectionTimeoutBx.Value).Save();
+                UserSettings.InjectionTimeout.SetValue(InjectionTimeoutBx.Value).Save();
                 InjectTmr.Interval = InjectionTimeoutBx.Value;
             }
         }
@@ -250,7 +276,7 @@ namespace CodeRedLauncher
                             Directory.Delete(modulePath.GetPath(), true);
 
                             Installer.ModifyRegistry(false, newPath);
-                            UserConfig.Invalidate(true);
+                            UserSettings.Invalidate(true);
                             LocalStorage.Invalidate(true);
                             ConfigToInterface();
                             StorageToInterface();
@@ -387,6 +413,8 @@ namespace CodeRedLauncher
         private void CheckUpdatesBtn_OnButtonClick(object sender, EventArgs eventArgs)
         {
             CheckUpdatesBtn.ButtonEnabled = false;
+            CheckUpdatesLbl.Text = "Checking...";
+            CheckUpdatesLbl.Visible = true;
             CheckForUpdates(true, true);
         }
 
@@ -394,7 +422,7 @@ namespace CodeRedLauncher
         {
             if (EasterEggImg.BackgroundImage == null)
             {
-                EasterEggImg.BackgroundImage = (UserConfig.ShouldUseLightMode() ? Properties.Resources.Bread_Purple : Properties.Resources.Bread_Red);
+                EasterEggImg.BackgroundImage = (UserSettings.ShouldUseLightMode() ? Properties.Resources.Bread_Purple : Properties.Resources.Bread_Red);
             }
             else
             {
@@ -410,13 +438,6 @@ namespace CodeRedLauncher
                 if ((ProcessCtrl.View != ProcessViews.Injecting) && (ProcessCtrl.View != ProcessViews.Manual))
                 {
                     Logger.Write("(ProcessTmr) Process is running!");
-
-                    if (LocalStorage.DetectedAntiCheat() && UserConfig.ShouldPreventEACInjection())
-                    {
-                        Logger.Write("(ProcessTmr) Prevented injection, easy anti-cheat detected!");
-                        InjectTmr.Stop();
-                        return;
-                    }
 
                     if (!Updater.IsOutdated())
                     {
@@ -436,7 +457,7 @@ namespace CodeRedLauncher
                     }
                     else
                     {
-                        if (UserConfig.InjectionType.GetStringValue() == InjectionTypes.Manual.ToString())
+                        if (UserSettings.InjectionType.GetStringValue() == InjectionTypes.Manual.ToString())
                         {
                             ManualInjectBtn.BringToFront();
                             ManualInjectBtn.Visible = true;
@@ -464,25 +485,15 @@ namespace CodeRedLauncher
 
         private void InjectTmr_Tick(object sender, EventArgs eventArgs)
         {
-            if (!UserConfig.OfflineMode.GetBoolValue())
+            if (!UserSettings.OfflineMode.GetBoolValue() && UserSettings.ShouldPreventVersionInject() && Updater.IsOutdated())
             {
-                if (Updater.IsOutdated())
-                {
-                    Logger.Write("(InjectTmr) Prevented injection, updater returned out of date!");
-                    ProcessCtrl.View = ProcessViews.Outdated;
-                    InjectTmr.Stop();
-                    return;
-                }
-            }
-
-            if (LocalStorage.DetectedAntiCheat() && UserConfig.ShouldPreventEACInjection())
-            {
-                Logger.Write("(InjectTmr) Prevented injection, easy anti-cheat detected!");
+                Logger.Write("(InjectTmr) Prevented injection, updater returned out of date!");
+                ProcessCtrl.View = ProcessViews.Outdated;
                 InjectTmr.Stop();
-                ManualInjectBtn.Visible = false;
+                return;
             }
 
-            if (UserConfig.GetInjectionType() == InjectionTypes.Manual)
+            if (UserSettings.GetInjectionType() == InjectionTypes.Manual)
             {
                 ProcessCtrl.View = ProcessViews.Manual;
                 ManualInjectBtn.Visible = true;
@@ -493,7 +504,7 @@ namespace CodeRedLauncher
                 ManualInjectBtn.Visible = false;
             }
 
-            if (!UserConfig.ShouldInjectAll())
+            if (!UserSettings.ShouldInjectAll())
             {
                 List<Process> processes = ProcessManager.GetFilteredProcesses(LibraryManager.Settings.ProcessName);
 
@@ -650,7 +661,7 @@ namespace CodeRedLauncher
                 Directory.Delete(tempFolder.GetPath(), true); // This is to cleanup anything left over by the auto updater program.
             }
 
-            UserConfig.CheckInitialized();
+            UserSettings.CheckInitialized();
             ContinuePolicy(false);
         }
 
@@ -679,11 +690,11 @@ namespace CodeRedLauncher
 
             Logger.CheckInitialized(); // Create and initialize the log file for the launcher.
 
-            if (UserConfig.CheckInitialized())
+            if (UserSettings.CheckInitialized())
             {
                 if (await RemoteStorage.CheckInitialized())
                 {
-                    if (await Downloaders.WebsiteOnline(RemoteStorage.GetRemoteURL()) == false)
+                    if (await Downloaders.WebsiteOnline(RemoteStorage.GetEndpointUrl()) == false)
                     {
                         OfflinePopup.View = OfflineViews.Default;
                         OfflinePopup.ShowPopup();
@@ -718,14 +729,14 @@ namespace CodeRedLauncher
 
         private async void ContinueStartup(bool bInvalidate)
         {
-            if (!UserConfig.OfflineMode.GetBoolValue())
+            if (!UserSettings.OfflineMode.GetBoolValue())
             {
                 if (bInvalidate)
                 {
                     RemoteStorage.Invalidate();
                 }
 
-                if (UserConfig.ShouldCheckForUpdates())
+                if (UserSettings.ShouldCheckForUpdates())
                 {
                     await CheckForUpdates(false, true);
                 }
@@ -733,7 +744,11 @@ namespace CodeRedLauncher
                 {
                     VersionCtrl.View = VersionViews.Idle;
                     RetrieversToInterface();
-                    NewsCtrl.ParseArticles(await RemoteStorage.GetNewsUrl());
+
+                    if (!UserSettings.IsNewsDisabled())
+                    {
+                        NewsCtrl.ParseArticles(false);
+                    }
                 }
             }
             else
@@ -741,9 +756,10 @@ namespace CodeRedLauncher
                 ChangelogCtrl.View = ChangelogViews.Offline;
             }
 
-            if (UserConfig.ShouldMinimizeOnStartup())
+            if (UserSettings.ShouldMinimizeOnStartup())
             {
                 this.Hide();
+                this.WindowState = FormWindowState.Minimized;
             }
 
             ProcessTmr.Start();
@@ -751,7 +767,7 @@ namespace CodeRedLauncher
 
         private async void RetrieversToInterface()
         {
-            if (!UserConfig.OfflineMode.GetBoolValue())
+            if (!UserSettings.OfflineMode.GetBoolValue())
             {
                 ChangelogCtrl.ModuleText = await RemoteStorage.GetModuleChangelog();
                 ChangelogCtrl.LauncherText = await RemoteStorage.GetLauncherChangelog();
@@ -771,22 +787,22 @@ namespace CodeRedLauncher
 
         private void ConfigToInterface()
         {
-            if (UserConfig.CheckInitialized())
+            if (UserSettings.CheckInitialized())
             {
-                AutoCheckUpdatesBx.BoxChecked = UserConfig.ShouldCheckForUpdates();
-                AutoInstallBx.BoxChecked = UserConfig.ShouldAutoInstall();
-                PreventInjectionBx.BoxChecked = UserConfig.ShouldPreventEACInjection();
-                RunOnStartupBx.BoxChecked = UserConfig.ShouldRunOnStartup();
-                MinimizeOnStartupBx.BoxChecked = UserConfig.ShouldMinimizeOnStartup();
-                HideWhenMinimizedBx.BoxChecked = UserConfig.ShouldHideWhenMinimized();
-                InjectAllInstancesBx.BoxChecked = UserConfig.ShouldInjectAll();
-                ManualInjectBx.BoxChecked = (UserConfig.GetInjectionType() == InjectionTypes.Manual);
-                LightModeBx.BoxChecked = UserConfig.ShouldUseLightMode();
-                InjectionTimeoutBx.MinimumValue = UserConfig.InjectionTimeoutRange.Minimum;
-                InjectionTimeoutBx.MaximumValue = UserConfig.InjectionTimeoutRange.Maximum;
-                InjectionTimeoutBx.Value = UserConfig.GetInjectionTimeout();
+                AutoCheckUpdatesBx.BoxChecked = UserSettings.ShouldCheckForUpdates();
+                AutoInstallBx.BoxChecked = UserSettings.ShouldAutoInstall();
+                PreventInjectionBx.BoxChecked = UserSettings.ShouldPreventVersionInject();
+                RunOnStartupBx.BoxChecked = UserSettings.ShouldRunOnStartup();
+                MinimizeOnStartupBx.BoxChecked = UserSettings.ShouldMinimizeOnStartup();
+                HideWhenMinimizedBx.BoxChecked = UserSettings.ShouldHideWhenMinimized();
+                InjectAllInstancesBx.BoxChecked = UserSettings.ShouldInjectAll();
+                ManualInjectBx.BoxChecked = (UserSettings.GetInjectionType() == InjectionTypes.Manual);
+                LightModeBx.BoxChecked = UserSettings.ShouldUseLightMode();
+                InjectionTimeoutBx.MinimumValue = UserSettings.InjectionTimeoutRange.Minimum;
+                InjectionTimeoutBx.MaximumValue = UserSettings.InjectionTimeoutRange.Maximum;
+                InjectionTimeoutBx.Value = UserSettings.GetInjectionTimeout();
                 InjectTmr.Interval = InjectionTimeoutBx.Value;
-                UserConfig.SaveChanges();
+                UserSettings.SaveChanges();
                 UpdateTheme();
             }
         }
@@ -801,6 +817,8 @@ namespace CodeRedLauncher
                 PsyonixInfoCtrl.DescriptionText = LocalStorage.GetPsyonixVersion();
                 BuildInfoCtrl.DescriptionText = LocalStorage.GetPsyBuildVersion().ToString();
                 PlatformInfoCtrl.DescriptionText = LocalStorage.GetPlatformString(false);
+                SourceInfoCtrl.DescriptionText = RemoteStorage.GetSourceUrl();
+
                 CreditsLbl.Text = "CodeRed was created by ItsBrank, but its creation would not have been possible without the inspiration of the following people: ";
                 CreditsLbl.Text += await RemoteStorage.GetCredits();
             }
@@ -842,6 +860,11 @@ namespace CodeRedLauncher
                 NewsArtTRImg.BackgroundImage = (lightMode ? Properties.Resources.TR0_Purple : Properties.Resources.TR0_Red);
 
                 NewsCtrl.Theme = theme;
+
+                if (UserSettings.IsNewsDisabled())
+                {
+                    NewsTabBtn.Hidden = true;
+                }
             }
 
             // Settings
@@ -881,12 +904,14 @@ namespace CodeRedLauncher
                 PsyonixInfoCtrl.Theme = theme;
                 BuildInfoCtrl.Theme = theme;
                 PlatformInfoCtrl.Theme = theme;
+                SourceInfoCtrl.Theme = theme;
                 WebsiteInfoCtrl.Theme = theme;
                 DiscordInfoCtrl.Theme = theme;
                 DonateInfoCtrl.Theme = theme;
                 RemixInfoCtrl.Theme = theme;
                 CheckUpdatesBtn.Theme = theme;
                 CreditsLbl.ForeColor = (lightMode ? GPalette.DarkGrey : GPalette.LightGrey);
+                CheckUpdatesLbl.ForeColor = (lightMode ? GPalette.CodeMagenta : GPalette.CodeRed);
             }
         }
 
@@ -895,7 +920,7 @@ namespace CodeRedLauncher
         {
             if (!Updater.IsUpdating())
             {
-                if (!UserConfig.OfflineMode.GetBoolValue() || bInvalidate)
+                if (!UserSettings.OfflineMode.GetBoolValue() || bInvalidate)
                 {
                     Logger.Write("(CheckForUpdates) Checking for updates...");
                     VersionCtrl.View = VersionViews.Checking;
@@ -925,7 +950,10 @@ namespace CodeRedLauncher
                                 UpdateTmr.Start();
                             }
 
-                            NewsCtrl.ParseArticles(await RemoteStorage.GetNewsUrl());
+                            if (!UserSettings.IsNewsDisabled())
+                            {
+                                NewsCtrl.ParseArticles(true);
+                            }
                         }
                         else if (Updater.IsOutdated())
                         {
@@ -957,7 +985,7 @@ namespace CodeRedLauncher
 
                                 if (bShowPrompt)
                                 {
-                                    if (UserConfig.ShouldAutoInstall() && (UpdatePopup.View != UpdateViews.Running))
+                                    if (UserSettings.ShouldAutoInstall() && (UpdatePopup.View != UpdateViews.Running))
                                     {
                                         UpdatePopup_ButtonClickAccept(null, null);
                                     }
@@ -965,10 +993,6 @@ namespace CodeRedLauncher
                                     {
                                         UpdatePopup.ShowPopup();
                                     }
-                                }
-                                else
-                                {
-                                    NewsCtrl.ParseArticles(await RemoteStorage.GetNewsUrl());
                                 }
                             }
                             else if (!ignoreModule && moduleOutdated)
@@ -996,7 +1020,7 @@ namespace CodeRedLauncher
 
                                 if (bShowPrompt)
                                 {
-                                    if (UserConfig.ShouldAutoInstall() && (UpdatePopup.View != UpdateViews.Running))
+                                    if (UserSettings.ShouldAutoInstall() && (UpdatePopup.View != UpdateViews.Running))
                                     {
                                         UpdatePopup_ButtonClickAccept(null, null);
                                     }
@@ -1004,10 +1028,6 @@ namespace CodeRedLauncher
                                     {
                                         UpdatePopup.ShowPopup();
                                     }
-                                }
-                                else
-                                {
-                                    NewsCtrl.ParseArticles(await RemoteStorage.GetNewsUrl());
                                 }
                             }
                             else if (launcherOutdated)
@@ -1020,7 +1040,7 @@ namespace CodeRedLauncher
                                 {
                                     UpdatePopup.View = (frameworkOutdated ? UpdateViews.Framework : UpdateViews.Launcher);
 
-                                    if (UserConfig.ShouldAutoInstall() && !frameworkOutdated)
+                                    if (UserSettings.ShouldAutoInstall() && !frameworkOutdated)
                                     {
                                         UpdatePopup_ButtonClickAccept(null, null);
                                     }
@@ -1029,16 +1049,12 @@ namespace CodeRedLauncher
                                         UpdatePopup.ShowPopup();
                                     }
                                 }
-                                else
-                                {
-                                    NewsCtrl.ParseArticles(await RemoteStorage.GetNewsUrl());
-                                }
                             }
                             else
                             {
                                 VersionCtrl.View = VersionViews.Safe;
 
-                                if (UserConfig.ShouldAutoInstall())
+                                if (UserSettings.ShouldAutoInstall())
                                 {
                                     UpdatePopup_ButtonClickAccept(null, null);
                                 }
@@ -1053,8 +1069,19 @@ namespace CodeRedLauncher
                         else
                         {
                             Logger.Write("(CheckForUpdates) No updates found!");
+
+                            if (TabManager.GetActiveTab() == TabIds.About)
+                            {
+                                CheckUpdatesLbl.Text = "No updates found!";
+                                CheckUpdatesLbl.Visible = true;
+                            }
+
                             VersionCtrl.View = VersionViews.Safe;
-                            NewsCtrl.ParseArticles(await RemoteStorage.GetNewsUrl());
+
+                            if (!UserSettings.IsNewsDisabled())
+                            {
+                                NewsCtrl.ParseArticles(false);
+                            }
                         }
                     }
                 }
@@ -1108,7 +1135,7 @@ namespace CodeRedLauncher
 
         private void DuplicatePopup_ButtonClickDeny(object sender, EventArgs eventArgs)
         {
-            Environment.Exit(0);
+            MainFrm_Exit();
         }
 
         private void InstallPopup_ButtonClickAccept(object sender, EventArgs eventArgs)
@@ -1127,25 +1154,30 @@ namespace CodeRedLauncher
 
         private void OfflinePopup_ButtonClickAccept(object sender, EventArgs eventArgs)
         {
-            UserConfig.OfflineMode.SetValue(false);
+            UserSettings.OfflineMode.SetValue(false);
             ContinueStartup(true);
             OfflinePopup.HidePopup();
         }
 
         private void OfflinePopup_ButtonClickDeny(object sender, EventArgs eventArgs)
         {
-            UserConfig.OfflineMode.SetValue(true);
+            UserSettings.OfflineMode.SetValue(true);
             ContinueStartup(false);
             OfflinePopup.HidePopup();
         }
 
         private void OfflinePopup_ButtonClickAlt(object sender, EventArgs eventArgs)
         {
-            TitleBar_OnExit(null, null);
+            MainFrm_Exit();
         }
 
         private async void UpdatePopup_ButtonClickAccept(object sender, EventArgs eventArgs)
         {
+            if (!UserSettings.IsNewsDisabled())
+            {
+                NewsCtrl.ParseArticles(true);
+            }
+
             if (UpdatePopup.View == UpdateViews.Framework)
             {
                 Process.Start(new ProcessStartInfo("https://dotnet.microsoft.com/en-us/download/dotnet/" + RemoteStorage.GetFrameworkVersion().Result) { UseShellExecute = true });
@@ -1164,7 +1196,6 @@ namespace CodeRedLauncher
 
                 if (installResult.Succeeded)
                 {
-                    NewsCtrl.ParseArticles(await RemoteStorage.GetNewsUrl());
                     UpdatePopup.HidePopup();
                     ProcessTmr.Start();
                     CheckForUpdates(true, false);
@@ -1176,9 +1207,12 @@ namespace CodeRedLauncher
             }
         }
 
-        private async void UpdatePopup_ButtonClickDeny(object sender, EventArgs eventArgs)
+        private void UpdatePopup_ButtonClickDeny(object sender, EventArgs e)
         {
-            NewsCtrl.ParseArticles(await RemoteStorage.GetNewsUrl());
+            if (!UserSettings.IsNewsDisabled())
+            {
+                NewsCtrl.ParseArticles(true);
+            }
         }
     }
 }

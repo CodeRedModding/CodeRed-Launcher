@@ -59,7 +59,7 @@ namespace CodeRedLauncher.Controls
                 case IconTheme.Red:
                     return GPalette.CodeRed;
                 case IconTheme.Purple:
-                    return GPalette.CodePurple;
+                    return GPalette.CodeMagenta;
                 default:
                     return GPalette.White;
             }
@@ -99,13 +99,15 @@ namespace CodeRedLauncher.Controls
         public static readonly Color CodeGreen_Highlight = Color.FromArgb(55, 255, 86);         // #37ff56
         public static readonly Color CodeBlue = Color.FromArgb(41, 110, 255);                   // #296eff
         public static readonly Color CodeBlue_Highlight = Color.FromArgb(56, 125, 255);         // #387dff
-        public static readonly Color CodePurple = Color.FromArgb(209, 44, 107);                 // #d12c6b
-        public static readonly Color CodePurple_Highlight = Color.FromArgb(219, 54, 117);       // #db3675
-        private static readonly Color CodePurple_Alt = Color.FromArgb(185, 37, 255);            // #b925ff (Unused in the launcher)
-        private static readonly Color CodePurple_Alt_Highlight = Color.FromArgb(200, 52, 255);  // #c834ff (Unused in the launcher)
+        private static readonly Color CodeViolet = Color.FromArgb(130, 37, 255);                // #8225ff (Unused in the launcher)
+        private static readonly Color CodeViolet_Highlight = Color.FromArgb(140, 44, 255);      // #8c2Cff (Unused in the launcher)
+        private static readonly Color CodePurple = Color.FromArgb(185, 37, 255);                // #b925ff (Unused in the launcher)
+        private static readonly Color CodePurple_Highlight = Color.FromArgb(190, 49, 242);      // #be31f2 (Unused in the launcher)
         public static readonly Color CodePink = Color.FromArgb(255, 48, 241);                   // #ff30f1
         public static readonly Color CodePink_Highlight = Color.FromArgb(255, 62, 232);         // #ff3ee8
-        // Greyscale
+        public static readonly Color CodeMagenta = Color.FromArgb(209, 44, 107);                // #d12c6b
+        public static readonly Color CodeMagenta_Highlight = Color.FromArgb(219, 54, 117);      // #db3675
+        // Greyscale Colors
         public static readonly Color PureBlack = Color.FromArgb(20, 22, 24);                    // #141618
         public static readonly Color Black = Color.FromArgb(30, 30, 31);                        // #1e1e1f
         public static readonly Color LightBlack_Highlight = Color.FromArgb(38, 40, 43);         // #26282b

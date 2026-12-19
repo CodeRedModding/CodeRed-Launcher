@@ -172,29 +172,6 @@ namespace CodeRedLauncher
 
             return returnList;
         }
-
-        public static bool CloseProcesses()
-        {
-            List<Process> runningProcesses = GetFilteredProcesses(LibraryManager.Settings.ProcessName);
-
-            foreach (Process process in runningProcesses)
-            {
-                if (IsValidProcess(process))
-                {
-                    try
-                    {
-                        process.Kill();
-                    }
-                    catch (Exception ex)
-                    {
-                        Logger.Write("(CloseProcesses) Exception: " + ex.ToString(), LogLevel.Warning);
-                        return false;
-                    }
-                }
-            }
-
-            return true;
-        }
     }
 
     public static class LibraryManager
@@ -306,12 +283,12 @@ namespace CodeRedLauncher
                             injectedHandles.Add(processes[0].Handle);
                         }
 
-                        if (!UserConfig.ShouldInjectAll())
+                        if (!UserSettings.ShouldInjectAll())
                         {
                             return returnList;
                         }
                     }
-                    else if (UserConfig.ShouldInjectAll())
+                    else if (UserSettings.ShouldInjectAll())
                     {
                         individualResult = TryLoadIndividual(processes[i], libraryFile);
                         returnList.Add(individualResult);
