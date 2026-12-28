@@ -16,7 +16,7 @@ namespace CodeRedLauncher
         private static readonly string m_copyright = "CodeRedModding 2026";
         private static readonly string m_version = "1.4.9";
         private static readonly string m_frameworkVersion = "10.0";
-        private static readonly BuildSources m_buildSource = BuildSources.Codeberg;
+        private static readonly BuildSources m_buildSource = BuildSources.GitHub;
 
         public static string GetTitle() { return m_title; }
         public static string GetDescription() { return m_description; }

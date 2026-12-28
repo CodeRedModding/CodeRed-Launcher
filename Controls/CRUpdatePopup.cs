@@ -339,6 +339,7 @@ namespace CodeRedLauncher.Controls
 
                 if (!bNoTopmost)
                 {
+                    BoundForm.Activate();
                     BoundForm.TopMost = true;
                 }
             }

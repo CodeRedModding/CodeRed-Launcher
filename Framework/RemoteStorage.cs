@@ -16,7 +16,7 @@ namespace CodeRedLauncher
         private static TimeSpan m_imageTimeout = TimeSpan.FromMinutes(5);
         private static TimeSpan m_pageTimeout = TimeSpan.FromMinutes(2.5f);
         private static string m_userAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36";
-        private static Int32 m_pageExpiration = 60; // Minimum time in seconds to keep for downloading pages, GitHub now has a limit of one request per minute.
+        private static Int32 m_pageExpiration = 60; // Minimum time in seconds to keep for downloading pages.
         private static Dictionary<string, WebCache> m_pageCache = new Dictionary<string, WebCache>(); // Only used for downloading raw page text, not images or files.
 
         private class WebCache

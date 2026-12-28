@@ -5,7 +5,6 @@ using System.IO.Compression;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Collections.Generic;
-using Windows.System;
 
 namespace CodeRedLauncher
 {

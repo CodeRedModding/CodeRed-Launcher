@@ -1,7 +1,7 @@
-﻿using CodeRedLauncher.Controls;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
+using CodeRedLauncher.Controls;
 
 namespace CodeRedLauncher
 {

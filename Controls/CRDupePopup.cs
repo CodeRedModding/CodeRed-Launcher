@@ -174,6 +174,7 @@ namespace CodeRedLauncher.Controls
             if (BoundForm != null)
             {
                 BoundForm.Show();
+                BoundForm.Activate();
                 BoundForm.TopMost = true;
             }
 

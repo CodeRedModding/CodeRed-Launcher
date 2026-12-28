@@ -1,10 +1,8 @@
-﻿using CodeRedLauncher.Architecture;
-using Microsoft.Win32;
-using System;
+﻿using System;
 using System.IO;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
-using System.Collections.Generic;
+using Microsoft.Win32;
 
 namespace CodeRedLauncher
 {
