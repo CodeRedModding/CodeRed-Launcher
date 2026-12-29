@@ -12,7 +12,7 @@ The CodeRed Launcher is used to inject CodeRed into Rocket League, view news abo
 
 ## 📦 Download
 
-### If this is your first time using CodeRed, you can head on over to [the releases page](https://codeberg.org/CodeRedModding/CodeRed-Launcher/releases) to download the latest launcher!
+If this is your first time using CodeRed,  head on over to [the releases page](https://github.com/CodeRedModding/CodeRed-Launcher/releases) to download the installer!
 
 ## 🗺️ Previews
 
